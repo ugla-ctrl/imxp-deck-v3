@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>IMXP · Info Deck</title>
-<meta name="description" content="IMXP — Immersive Experiences at Global Scale. Info Deck." />
+<meta name="description" content="IMXP · Realigning our civilization with the cosmos, through celestial gatherings and what we build around them." />
 <meta property="og:title" content="IMXP · Info Deck" />
-<meta property="og:description" content="Immersive Experiences at Global Scale." />
-<meta property="og:image" content="https://deck.imxp.org/media/thumbnail.jpg" />
-<meta property="og:image:width" content="2208" />
-<meta property="og:image:height" content="1242" />
+<meta property="og:description" content="Realigning our civilization with the cosmos, through celestial gatherings and what we build around them." />
+<meta property="og:image" content="https://deck.imxp.org/media/v2/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://deck.imxp.org/media/thumbnail.jpg" />
+<meta name="twitter:image" content="https://deck.imxp.org/media/v2/og.jpg" />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png">
@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="media/brand/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -487,235 +488,347 @@
     .slide,.slide.active .st,.bar .col{transition:opacity .2s;animation:none;transform:none}
     .bar .col{transform:scaleY(1)}
   }
+.cv{position:absolute;left:0;top:0;width:1920px;height:1080px;zoom:var(--s,.5);overflow:hidden;line-height:1.4;font-weight:400}
+.cv *{box-sizing:border-box}
+.cv p{max-width:none;line-height:1.4;font-size:inherit;font-weight:inherit;margin:0}
+.cv h1,.cv h2,.cv h3{font-family:inherit;max-width:none}
+.cv img,.cv video{max-width:none}
+.cv{--surface:#060e19;--surface-raised:#0f1d2b;--line:#2a3445;--ink:#fcfaf7;--ink-muted:#d2d3d5;--turquoise:#50e3ff;--on-turquoise:#060e19;--regolith:#b9b4ae;--ember:#e2502a;--corona:#f2a65a}
+.cv{padding:128px;background:var(--surface);color:var(--ink);font-family:'Space Grotesk',sans-serif;display:flex;flex-direction:column}
+.cv.raised{background:var(--surface-raised)}
+.cv .eyebrow{font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);margin:0 0 28px}
+.cv h1{font-size:120px;line-height:1.02;font-weight:400;letter-spacing:-.025em;margin:0}
+.cv h2{font-size:72px;line-height:1.08;font-weight:400;letter-spacing:-.02em;margin:0 0 40px;max-width:1500px}
+.cv h3{font-size:36px;line-height:1.15;font-weight:500;margin:0 0 12px}
+.cv .body{font-size:32px;line-height:1.45;font-weight:300;color:var(--ink-muted);margin:0;max-width:1180px}
+.cv .body b{color:var(--ink);font-weight:400}
+.cv .mono{font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin:0}
+.cv .small{font-size:26px;line-height:1.4;font-weight:300;color:var(--ink-muted);margin:0}
+.cv .accent{color:var(--turquoise)}
+.cv .ember{color:var(--ember)}
+.cv .bleed{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.cv .shade{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.94) 0%,rgba(6,14,25,.82) 42%,rgba(6,14,25,.15) 100%)}
+.cv .shade-up{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(0deg,rgba(6,14,25,.96) 0%,rgba(6,14,25,.55) 45%,rgba(6,14,25,.1) 100%)}
+.cv .front{position:relative}
+.cv .plus{position:absolute;font-family:'Space Mono',monospace;font-size:32px;color:var(--regolith);opacity:.7;margin:0;width:40px}
+.cv .spacer{flex:1}
+.cv .stats{display:flex;gap:96px}
+.cv .stat .num{font-size:28px;font-family:'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--turquoise);margin:0 0 6px}
+.cv .stat .lbl{font-size:28px;font-weight:300;color:var(--ink);margin:0}
+.cv .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.cv .big{font-size:96px;line-height:1;font-weight:400;letter-spacing:-.03em;color:var(--turquoise);margin:0 0 16px}
+.cv .cell{border-top:2px solid var(--line);padding-top:28px}
+.cv .cell .small{color:var(--ink)}
+.cv .portal{margin-top:56px;border-left:4px solid var(--turquoise);padding-left:32px}
+.cv .steps{display:flex;flex-direction:column;gap:28px;margin-top:48px}
+.cv .step{display:flex;gap:28px;align-items:baseline}
+.cv .step .n{font-family:'Space Mono',monospace;font-size:28px;color:var(--turquoise);margin:0;width:56px;flex-shrink:0}
+.cv .step .t{font-size:30px;line-height:1.35;font-weight:300;color:var(--ink-muted);margin:0}
+.cv .step .t b{color:var(--ink);font-weight:500}
+.cv .mile{border-top:2px solid var(--turquoise);padding-top:24px}
+.cv .mile .mono{color:var(--turquoise);margin-bottom:12px}
+.cv .mile .small{color:var(--ink)}
+.cv .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.cv .card{background:var(--surface-raised);display:flex;flex-direction:column}
+.cv .card img{width:392px;height:260px;object-fit:cover;display:block}
+.cv .card .panel{width:392px;height:260px;background:#0e1c2c;display:flex;align-items:center;justify-content:center}
+.cv .card .panel .mono{color:var(--turquoise);font-size:28px}
+.cv .card .txt{padding:28px 28px 32px}
+.cv .card .mono{margin-bottom:14px}
+.cv .card.feature{outline:3px solid var(--ember)}
+.cv .card.feature .mono{color:var(--corona)}
+.cv .footer{position:absolute;left:128px;bottom:64px;width:1664px;margin:0}
+.cv .arc{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.cv .arc .p1{border-top-color:var(--ink)}
+.cv .arc .p1 .mono{color:var(--ink)}
+.cv .arc .p3,.cv .arc .p4{border-top-color:var(--ember)}
+.cv .arc .p3 .mono,.cv .arc .p4 .mono{color:var(--corona)}
+.cv .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:end}
+.cv .rung{background:rgba(15,29,43,.82);border-top:3px solid var(--turquoise);padding:32px}
+.cv .rung .n{font-family:'Space Mono',monospace;font-size:24px;color:var(--turquoise);margin:0 0 18px}
+.cv .rung h3{font-size:34px}
+.cv .r1{margin-bottom:0}
+.cv .r2{margin-bottom:56px}
+.cv .r3{margin-bottom:112px}
+.cv .r4{margin-bottom:168px;border-top-color:var(--ember)}
+.cv .r4 .n{color:var(--corona)}
+.cv .closer{font-size:56px;font-weight:400;color:var(--turquoise);margin:48px 0 0}
+.cv @keyframes rise{from{opacity:0;transform:translateY(24px)}
+.cv }
+@keyframes fadein{from{opacity:0}
+.cv }
+.in1{animation:rise .7s ease-out both}
+.cv .in2{animation:rise .7s ease-out .15s both}
+.cv .in3{animation:rise .7s ease-out .3s both}
+.cv .in4{animation:rise .7s ease-out .45s both}
+.cv .fade{animation:fadein 1.2s ease-out both}
+.cv .logo{width:560px;height:192px;object-fit:contain;object-position:left center;display:block}
+.cv .logo-sm{position:absolute;left:1632px;top:64px;width:160px;height:55px;object-fit:contain;opacity:.9}
+.cv .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.cv .pillar{border-top:2px solid var(--turquoise);padding-top:28px}
+.cv .pillar .k{font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);margin:0 0 16px}
+.cv .pillar .v{font-size:56px;line-height:1.05;font-weight:400;letter-spacing:-.02em;color:var(--ink);margin:0 0 16px}
+.cv .pillar .d{font-size:28px;line-height:1.4;font-weight:300;color:var(--ink-muted);margin:0}
+.cv .pillar.far{border-top-color:var(--ember)}
+.cv .pillar.far .k{color:var(--corona)}
+
+/* v2 deck: slides are fixed 1920x1080 canvases zoomed to the stage */
+.slide{padding:0!important;background:#060e19!important;display:block!important}
+.slide:not(.active) .in1,.slide:not(.active) .in2,.slide:not(.active) .in3,.slide:not(.active) .in4,.slide:not(.active) .fade{animation:none}
+#dots button.on{background:#50e3ff}
+/* phones held upright: the canvas reflows into a scrolling column */
+@media (max-width:1024px) and (orientation:portrait){
+  .slide{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+  .cv{width:760px!important;height:auto!important;min-height:100%;padding:72px 48px 96px!important;overflow:visible}
+  .cv>img.bleed,.cv>.bleed{width:100%!important;height:100%!important}
+  .cv>div[style*="position:absolute;left:0;top:0"]{width:100%!important;height:100%!important}
+  .cv div{max-width:100%!important;width:auto!important}
+  .cv img:not(.bleed):not(.logo-sm):not(.logo),.cv video{width:100%!important;height:auto!important}
+  .cv div[style*="display:flex"]{flex-direction:column!important;align-items:stretch!important;gap:32px!important}
+  .cv div[style*="display:grid"],.cv .grid4,.cv .cards,.cv .arc,.cv .ladder,.cv .pillars{grid-template-columns:1fr 1fr!important;gap:28px!important}
+  .cv .stats{flex-direction:column;gap:24px}
+  .cv h1{font-size:76px}
+  .cv h2,.cv h2[style]{font-size:52px!important;white-space:normal!important;margin-bottom:28px!important}
+  .cv .body,.cv .body[style]{font-size:28px!important;max-width:none!important;width:auto!important}
+  .cv .big[style]{white-space:normal!important}
+  .cv .r1,.cv .r2,.cv .r3,.cv .r4{margin-bottom:0}
+  .cv .ladder{align-items:stretch}
+  .cv .card img,.cv .card .panel{width:100%!important;height:220px!important}
+  .cv .footer{position:static;width:auto;margin-top:32px}
+  .cv .logo{width:360px;height:124px}
+  .cv .logo-sm{left:auto!important;right:48px;top:28px}
+  .cv .plus{display:none}
+  .cv .spacer{flex:0 0 48px}
+}
+
+/* email gate: visual refresh only (markup, copy and script untouched) */
+#gate{background:#060e19 url('media/v2/cover.jpg') center/cover no-repeat}
+#gate::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,25,.62),rgba(6,14,25,.82))}
+#gate .card{position:relative;z-index:1;background:rgba(15,29,43,.9);border:1px solid rgba(80,227,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#gate .gsub{font-family:'Space Mono',monospace;color:#50e3ff}
+#gate h2{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.01em}
+#gate p,#gate input,#gate button,#gate .fine,#gate .err{font-family:'Space Grotesk',sans-serif}
+#gate input{background:rgba(6,14,25,.55);border-color:rgba(255,255,255,.2)}
+#gate input:focus{border-color:#50e3ff}
+#gate button{background:#fcfaf7;color:#060e19}
 </style>
 </head>
 <body>
 <div id="frame"><div id="stage">
 <div id="deck">
 
-  <!-- 1 · COVER -->
-  <section class="slide photo center active">
-    <div class="bg" style="background-image:url('media/photos/crowd-outdoors.jpg')"></div>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.52),rgba(0,0,0,.34) 45%,rgba(0,0,0,.62))"></div>
-    <img class="st coverlogo" src="imxp-logo.png" alt="IMXP" />
-    <div class="st tagbox">Realigning our Civilization<br/>with the Cosmos</div>
-    <div class="st cover-stats">
-      <div>Destination Event<br/>Community of 50K+</div>
-      <div>Organizers of<br/>The Eclipse Trilogy</div>
-      <div>Contributors from<br/>75+ countries</div>
-    </div>
-  </section>
+  <!-- 1 · cover -->
+  <section class="slide active" data-id="cover"><div class="cv">
+<img class="bleed fade" src="media/v2/cover.jpg" alt="Engraved-style Earth at night with an eclipsed Sun overhead and the Moon's shadow approaching a cluster of warm lights">
+<div class="shade-up"></div>
+<p class="plus" style="left:1768px;top:96px">+</p>
+<img class="logo front in1" src="media/v2/imxp-lockup.png" alt="IMXP Immersive Experiences">
+<div class="spacer"></div>
+<div class="front">
+<h1 class="in2" style="margin-bottom:72px">Realigning our civilization<br>with the cosmos</h1>
+<div class="pillars in3">
+<div class="pillar"><p class="k">Community</p><p class="v">50K+</p><p class="d">Engaged community from 75+ countries</p></div>
+<div class="pillar"><p class="k">Technology</p><p class="v">Orion</p><p class="d">Our AI production co-pilot, live since Iceland Eclipse</p></div>
+<div class="pillar far"><p class="k">Missions</p><p class="v">Earth &amp; beyond</p><p class="d">Experiences and infrastructure, built ahead of the shadow</p></div>
+</div>
+</div>
+  </div></section>
 
-  <!-- 2 · MISSION -->
-  <section class="slide photo center">
-    <div class="bg" style="background-image:url('media/photos/eclipse-sky.jpg')"></div>
-    <div class="clouds c1"></div>
-    <div class="clouds c2"></div>
-    <div class="vignette"></div>
-    <div class="grain"></div>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 46%,rgba(0,0,0,.6))"></div>
-    <div class="chip">Mission</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <div class="st statement">IMXP is building the operating system for the next generation of human experience</div>
-  </section>
+  <!-- 2 · why -->
+  <section class="slide" data-id="why"><div class="cv">
+<img class="bleed fade" src="media/v2/luxor.jpg" alt="Earth and the eclipsed Sun above North Africa">
+<div class="shade-up"></div>
+<div class="front">
+<p class="eyebrow in1">What we're building</p>
+<h2 class="in2" style="width:1235px;box-sizing:border-box">We are advancing technologically, but losing connection</h2>
+<p class="body in2" style="max-width:1300px">We bring people together under the sky, and build what lasts around those gatherings: a community, the technology that runs it, and places that stay.</p>
+</div>
+<div class="spacer"></div>
+<div class="front in3" style="display:grid;grid-template-columns:repeat(5,1fr);gap:32px">
+<div style="border-top:2px solid #5c6066;padding-top:24px"><p class="mono" style="margin-bottom:10px">~10,000 BCE</p><h3 style="font-size:32px;color:#adaeb0;font-weight:400">Agricultural Age</h3><p class="small">We settled around the land.</p></div>
+<div style="border-top:2px solid #5c6066;padding-top:24px"><p class="mono" style="margin-bottom:10px">1760s</p><h3 style="font-size:32px;color:#adaeb0;font-weight:400">Industrial Age</h3><p class="small">We organized around machines.</p></div>
+<div style="border-top:2px solid #5c6066;padding-top:24px"><p class="mono" style="margin-bottom:10px">1950s</p><h3 style="font-size:32px;color:#adaeb0;font-weight:400">Information Age</h3><p class="small">We connected through screens.</p></div>
+<div style="border-top:2px solid #50e3ff;padding-top:24px"><p class="mono" style="margin-bottom:10px;color:#50e3ff">2020s</p><h3 style="font-size:32px;color:#50e3ff;font-weight:400">Intelligence Age</h3><p class="small">Machines learned to think alongside us.</p></div>
+<div style="border-top:3px solid #e2502a;padding-top:24px"><p class="mono" style="margin-bottom:10px;color:#f2a65a">Now</p><h3 style="font-size:32px;color:#f2a65a;font-weight:500">Experiential Age</h3><p class="small" style="color:#fcfaf7">What matters most is what we live through together.</p></div>
+</div>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 3 · CHALLENGE -->
-  <section class="slide photo dark">
-    <div class="bg" style="background-image:url('media/challenge-bg-poster.jpg')"></div>
-    <video class="bgvid" src="media/challenge-bg.mp4" poster="media/challenge-bg-poster.jpg"
-           muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="shade" style="background:linear-gradient(90deg,rgba(4,6,12,.86) 0%,rgba(4,6,12,.62) 40%,rgba(4,6,12,.28) 70%,rgba(4,6,12,.42) 100%)"></div>
-    <div class="chip">Challenge</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <div class="nflx">
-      <h2 class="st nflx-title">We are advancing technologically, but losing connection</h2>
-      <p class="st nflx-desc" style="max-width:none">IMXP is addressing this at the most fundamental level.<br/><strong>We reconnect humans through shared experiences,</strong><br/>and build the systems that let us coordinate with one another on planetary scale.<br/>Our experiences are the foundation needed to bring about what comes next.</p>
-    </div>
-  </section>
+  <!-- 3 · iceland -->
+  <section class="slide" data-id="iceland"><div class="cv">
+<img class="bleed fade" src="media/v2/iceland-crowd.jpg" alt="Iceland Eclipse crowd gathered around musicians, with the Snaefellsjokull glacier behind">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.93) 0%,rgba(6,14,25,.74) 48%,rgba(6,14,25,.93) 100%)"></div>
+<p class="eyebrow front in1">The proof</p>
+<h2 class="front in2">We create the celestial gathering of 2026</h2>
+<p class="mono front in2" style="margin-bottom:48px">Iceland Eclipse · Snæfellsnes Peninsula · 11 to 15 August 2026</p>
+<div class="grid4 front in3">
+<div class="cell"><p class="big">4,200</p><p class="small">Participants across five days</p></div>
+<div class="cell"><p class="big">75+</p><p class="small">Countries represented</p></div>
+<div class="cell"><p class="big" style="width:280px;box-sizing:border-box">$6M+</p><p class="small">Revenue in year one</p></div>
+<div class="cell"><p class="big">$500K+</p><p class="small">In partnerships from 16 partners</p></div>
+</div>
+<div class="front in4" style="margin-top:48px;display:flex;align-items:center;gap:64px;background:rgba(15,29,43,.88);border-left:6px solid #50e3ff;padding:36px 48px">
+<div style="flex:1"><p class="mono" style="color:#50e3ff;margin-bottom:12px">A month-long analog space mission</p><h3 style="font-size:48px;font-weight:400;margin:0 0 12px">The Portal</h3><p class="small" style="color:#fcfaf7;font-size:30px">About 50 artists, scientists and builders lived and built on the peninsula for a month before the gates opened. Much of the festival was their work, and its archive is bound for space.</p></div>
+<div style="width:440px;flex-shrink:0"><p class="big" style="margin:0 0 8px;white-space:nowrap">30 days</p><p class="small">Lived and built on site before the festival</p></div>
+</div>
+<p class="mono front in4" style="margin-top:28px">With the United Nations, NASA, OpenAI, MAPS and Playing for Change</p>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 4 · SOLUTION -->
-  <section class="slide photo dark">
-    <div class="bg" style="background-image:url('media/solution-bg-poster.jpg')"></div>
-    <video class="bgvid s5vid" src="media/solution-bg.mp4" poster="media/solution-bg-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="shade" style="background:linear-gradient(90deg,rgba(4,6,12,.72) 0%,rgba(4,6,12,.46) 40%,rgba(4,6,12,.16) 70%,rgba(4,6,12,.32) 100%)"></div>
-    <div class="chip">Solution</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <div class="content-l" style="max-width:74cqw">
-      <h2 class="st" style="color:#fff;max-width:28ch;font-size:clamp(1.4rem,3.05cqw,2.7rem)">We are building the platform for rapidly deploying festivals and transformative gatherings globally</h2>
-      <p class="st mt" style="color:#e8edf6">The next generation of complex, distributed experiences and work will require both <strong>aligned people and systems</strong>.</p>
-    </div>
-  </section>
+  <!-- 4 · insight -->
+  <section class="slide" data-id="insight"><div class="cv">
+<img class="bleed fade" src="media/v2/seekers.jpg" alt="Two Eclipse Seekers in eclipse glasses pointing up at the sky" style="object-position:30% 30%">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.96) 0%,rgba(6,14,25,.9) 55%,rgba(6,14,25,.82) 100%)"></div>
+<p class="eyebrow front in1">The insight</p>
+<h2 class="front in2" style="font-size:58px;white-space:nowrap;max-width:none;margin-bottom:28px">The sky creates attention. We turn it into action.</h2>
+<p class="body front in3" style="font-size:28px;max-width:1477px">Every 18 months or so, a total eclipse captures the world's attention, on a path known centuries in advance. Almost nobody is building on it.</p>
+<div class="front" style="display:flex;gap:72px;align-items:center;flex:1">
+<div style="width:820px">
+<div class="in3" style="display:grid;grid-template-columns:1fr 1fr;gap:36px 48px;margin-top:0">
+<div style="border-top:2px solid #50e3ff;padding-top:20px"><p class="big" style="font-size:64px;margin:0 0 10px;white-space:nowrap">50M</p><p style="font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#50e3ff;margin:0 0 6px">Impressions</p><p class="small" style="color:#fcfaf7">Estimated, around the event</p></div>
+<div style="border-top:2px solid #50e3ff;padding-top:20px"><p class="big" style="font-size:64px;margin:0 0 10px;white-space:nowrap">1.5M</p><p style="font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#50e3ff;margin:0 0 6px">Page views</p><p class="small" style="color:#fcfaf7">From 750K unique visitors</p></div>
+<div style="border-top:2px solid #50e3ff;padding-top:20px"><p class="big" style="font-size:64px;margin:0 0 10px;white-space:nowrap">200K+</p><p style="font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#50e3ff;margin:0 0 6px">Eclipse Email list</p><p class="small" style="color:#fcfaf7">Asked to hear what’s next</p></div>
+<div style="border-top:2px solid #50e3ff;padding-top:20px"><p class="big" style="font-size:64px;margin:0 0 10px;white-space:nowrap">45K+</p><p style="font-family:'Space Mono',monospace;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#50e3ff;margin:0 0 6px">Instagram</p><p class="small" style="color:#fcfaf7">Audience built from zero</p></div>
+</div>
+</div>
+<div class="in4" style="flex:1">
+<p class="mono" style="color:#50e3ff;margin-bottom:20px">In the press</p>
+<div style="display:flex;gap:24px">
+<div style="width:236px"><img src="media/v2/nyt.jpg" alt="The New York Times feature on Iceland Eclipse with Ari Eisenstat and Mitch Morales" style="width:236px;height:420px;object-fit:cover;object-position:50% 0%;display:block"><p class="mono" style="font-size:24px;margin-top:12px;color:#fcfaf7">NY TImes</p></div>
+<div style="width:236px"><video src="media/v2/cnn.mp4" poster="media/v2/cnn-poster.jpg" autoplay muted loop playsinline style="width:236px;height:420px;object-fit:cover;display:block"></video><p class="mono" style="font-size:24px;margin-top:12px;color:#fcfaf7">CNN</p></div>
+<div style="width:236px"><img src="media/v2/from-space.jpg" alt="Totality captured from the stratosphere by The Dorothy Project" style="width:236px;height:420px;object-fit:cover;display:block"><p class="mono" style="font-size:24px;margin-top:12px;color:#fcfaf7">From Space</p></div>
+</div>
+<p class="small" style="margin-top:24px;font-size:24px;width:772px;box-sizing:border-box">Also in Good Morning America, National Geographic, Billboard, Space.com, Condé Nast Traveler and Live Science</p>
+</div>
+</div>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 5 · EVENTS · ICELAND -->
-  <section class="slide photo" style="padding-top:clamp(186px,32cqh,344px)">
-    <div class="bg" style="background-image:url('media/photos/ceremony.jpg')"></div>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.44) 38%,rgba(0,0,0,.74))"></div>
-    <div class="chip">Events</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <div class="st eventbadge"><img src="media/iceland-eclipse-logo.png" alt="Iceland Eclipse 11-15 August 2026" /></div>
-    <h2 class="st" style="color:#fff;margin:0 auto;text-align:center;font-size:clamp(1.3rem,2.9cqw,2.5rem)">We launched the marquee global gathering of 2026</h2>
-    <div class="st gsplit mt">
-      <div class="gcard">
-        <div class="gk">Iceland Eclipse</div>
-        <div class="gd">Snaefellsnes Peninsula &middot; 11 to 15 August 2026</div>
-        <p>Five-day immersive experience where visionaries, artists, and seekers gather at the intersection of space, music, exploration, and wellness.</p>
-        <ul class="blist">
-          <li>4,200 participants across five days</li>
-          <li>Over 75 countries represented</li>
-          <li>United Nations, NASA, OpenAI, MAPS, Playing for Change &amp; many more</li>
-        </ul>
-      </div>
-      <div class="gcard">
-        <div class="gk">The Portal</div>
-        <div class="gd">At Iceland Eclipse &middot; month-long</div>
-        <p>A month-long immersive pop-up village and field lab for cultural evolution, a catalyst for radical co-creation.</p>
-        <ul class="blist">
-          <li>571 applicants globally</li>
-          <li>Launched Patron Program (3 confirmed)</li>
-          <li>Framework for future highly-skilled, community-led events</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <!-- 5 · orion -->
+  <section class="slide" data-id="orion"><div class="cv">
+<img class="bleed fade" src="media/v2/grounds-aerial.jpg" alt="Aerial view of the Iceland Eclipse grounds at sunset" style="object-position:50% 30%">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.95) 0%,rgba(6,14,25,.85) 50%,rgba(6,14,25,.7) 100%)"></div>
+<div class="front" style="display:flex;gap:40px;align-items:center">
+<div style="width:940px">
+<p class="eyebrow in1">The technology</p>
+<h2 class="in2" style="font-size:60px;margin-bottom:24px">Orion: the operating system for real-world experience</h2>
+<p class="body in3" style="max-width:none;font-size:30px">Event software records what happened, but none of it learns, so every event starts from zero. Orion is the AI layer on top that does.</p>
+<div class="steps in3" style="margin-top:32px;gap:18px">
+<div class="step"><p class="n">01</p><p class="t"><b>Tests demand</b> before the big spend.</p></div>
+<div class="step"><p class="n">02</p><p class="t"><b>Drafts the plan</b> from real lead times and costs.</p></div>
+<div class="step"><p class="n">03</p><p class="t"><b>Remembers every decision</b>, so each event starts ahead of the last.</p></div>
+</div>
+</div>
+<div class="in3" style="display:flex;gap:24px">
+<img src="media/v2/build-crew.jpg" alt="The Iceland Eclipse build crew in front of bell tents, with Snaefellsjokull behind" style="width:330px;height:440px;object-fit:cover">
+<img src="media/v2/ceremony-aerial.jpg" alt="Aerial view of a ceremony crowd at Iceland Eclipse" style="width:330px;height:440px;object-fit:cover">
+</div>
+</div>
+<div class="spacer"></div>
+<div class="arc front in4">
+<div class="mile"><p class="mono">2026 · Iceland Eclipse</p><p class="small">Ran behind the scenes for 4,200 people, with 120+ decisions on record</p></div>
+<div class="mile"><p class="mono">2027 · Four gatherings</p><p class="small">About $30M in revenue and payouts run through Orion</p></div>
+<div class="mile"><p class="mono">Q4 2027 · Outside producers</p><p class="small">Opens to other organizers as its first customers</p></div>
+<div class="mile p3"><p class="mono">2028 · The long tail</p><p class="small">Self-serve for smaller gatherings everywhere</p></div>
+</div>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 6 · UPCOMING EVENTS -->
-  <section class="slide photo dark s7">
-    <div class="bg" style="background-image:url('media/market-bg-poster.jpg')"></div>
-    <video class="bgvid" src="media/market-bg.mp4" poster="media/market-bg-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,.34) 42%,rgba(0,0,0,.64))"></div>
-    <div class="chip">Upcoming Events</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <h2 class="st" style="font-size:clamp(1.3rem,2.7cqw,2.4rem)">Our forward slate, 2027 and beyond</h2>
-    <div class="st evgrid">
-      <div class="evcard e1">
-        <div class="thumb"><img src="media/events/coherence.jpg" alt="Coherence" /></div>
-        <div class="en">Coherence</div>
-        <div class="dt">March 20-22, 2027</div>
-        <div class="lo">Austin, TX</div>
-      </div>
-      <div class="evcard e2">
-        <div class="thumb"><img src="media/events/atomika.jpg" alt="Atomika" /></div>
-        <div class="en">Atomika</div>
-        <div class="dt">7-9 May 2027</div>
-        <div class="lo">Roswell, New Mexico</div>
-      </div>
-      <div class="evcard e3">
-        <div class="thumb"><img src="media/events/midnight.jpg" alt="Midnight Sun Festival" /></div>
-        <div class="en">Midnight Sun Festival</div>
-        <div class="dt">9-11 July 2027</div>
-        <div class="lo">Reykjavik, Iceland</div>
-      </div>
-      <div class="evcard e4">
-        <div class="thumb"><img src="media/events/egypt.jpg" alt="Egypt Eclipse" /></div>
-        <div class="en">Egypt Eclipse</div>
-        <div class="dt">30 July - 9 August 2027</div>
-        <div class="lo">Luxor &amp; Greater Egypt</div>
-      </div>
-      <div class="evcard e5">
-        <div class="thumb"><img src="media/events/australasia.jpg" alt="Australasia Eclipse" /></div>
-        <div class="en">Australasia Eclipse</div>
-        <div class="dt">July 2028</div>
-        <div class="lo">Location to be announced</div>
-      </div>
-      <div class="evcard e6">
-        <div class="thumb"><img src="media/events/apophis.jpg" alt="Apophis Gathering" /></div>
-        <div class="en">Apophis Gathering</div>
-        <div class="dt">13 April 2029</div>
-        <div class="lo">Site to be announced</div>
-      </div>
-      <div class="evcard e7">
-        <div class="thumb"><img src="media/events/africa.jpg" alt="Africa Eclipse" /></div>
-        <div class="en">Africa Eclipse</div>
-        <div class="dt">25 November 2030</div>
-        <div class="lo">Southern Africa</div>
-      </div>
-      <div class="evcard e8">
-        <div class="thumb"><img src="media/events/mission33.jpg" alt="Mission '33" /></div>
-        <div class="en">Mission &#39;33</div>
-        <div class="dt">14 April 2033</div>
-        <div class="lo">Lunar orbit</div>
-      </div>
-    </div>
-  </section>
+  <!-- 6 · missions -->
+  <section class="slide" data-id="missions"><div class="cv" style="padding:128px 128px 160px">
+<img class="bleed fade" src="media/v2/opening-ceremony.jpg" alt="Opening ceremony at Iceland Eclipse, a crowd seated on the grass under a bright sun">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.9) 0%,rgba(6,14,25,.8) 40%,rgba(6,14,25,.92) 100%)"></div>
+<p class="eyebrow front in1">The plan</p>
+<h2 class="front in2" style="margin-bottom:16px">We build ahead of the shadow</h2>
+<p class="body front in2" style="font-size:28px;max-width:1500px;margin-bottom:36px">Each mission starts building years before totality, with local partners, and leaves something lasting behind for the place and its people.</p>
+<div class="cards front in3">
+<div class="card"><img src="media/v2/iceland-mission.jpg" alt="Engraved-style total eclipse over the Snaefellsjokull glacier, with warm camp lights in the foreground"><div class="txt"><p class="mono">12 Aug 2026<br>Iceland</p><h3>Iceland Eclipse</h3><p class="small">4,200 people from 75+ countries at the edge of the world, storm and all.</p></div></div>
+<div class="card"><img src="media/v2/egypt.jpg" alt="Temple columns at Luxor under a total eclipse, with a felucca on the Nile"><div class="txt"><p class="mono">2 Aug 2027<br>Luxor, EGYPT</p><h3>Egypt Eclipse</h3><p class="small">The format where a festival can't go, bringing outsized economic energy.</p></div></div>
+<div class="card"><img src="media/v2/australasia.jpg" alt="The Moon's shadow crossing Australia toward New Zealand, seen from orbit"><div class="txt"><p class="mono">22 Jul 2028<br>AUStralia and NZ</p><h3>Australasia Eclipse</h3><p class="small">A gathering the community builds and funds itself.</p></div></div>
+<div class="card feature"><img src="media/v2/africa.jpg" alt="Total eclipse at dawn over acacia trees in southern Africa"><div class="txt"><p class="mono">25 Nov 2030<br>Southern Africa</p><h3>Africa Eclipse</h3><p class="small">The first build-ahead site. Starts in 2028, grows in 2029, stays after totality.</p></div></div>
+</div>
+<p class="mono footer">Practice grounds, 2027 · Coherence, Austin · ATOMIKA, Roswell · Midnight Sun, Reykjavík</p>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 7 · PRODUCT · PLATFORM, CALENDAR + BUILD ROADMAP -->
-  <section class="slide photo dark s8" style="padding-top:clamp(56px,9cqh,100px);padding-bottom:clamp(36px,5.6cqh,62px)">
-    <div class="bg" style="background-image:url('media/product-bg-poster.jpg')"></div>
-    <video class="bgvid" src="media/product-bg.mp4" poster="media/product-bg-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.32) 45%,rgba(0,0,0,.55))"></div>
-    <div class="chip">Product</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <h2 class="st" style="max-width:none;font-size:clamp(1.05rem,2.2cqw,1.9rem);line-height:1.15;color:#fff">IMXP Events are the R&amp;D Lab for Orion</h2>
-    <p class="st mt-s" style="max-width:none;color:rgba(255,255,255,.72);font-size:clamp(.78rem,1.1cqw,1rem)">Each creates the opportunity to ship new features and test with real users.</p>
-    <p class="st rm-hint mt-s">Swipe sideways to see the full calendar.</p>
-    <div class="st rmap mt-s">
-      <div class="rm-head"><span></span><span>Aug&ndash;Oct 2026</span><span>Nov 2026&ndash;Feb 2027</span><span>Mar&ndash;Jun 2027</span><span>Jul&ndash;Aug 2027</span></div>
-      <div class="rm-row r3"><span class="rm-lab">Build</span><div class="rm-track">
-        <span class="rb b-build" style="left:0%;width:25%;top:0">Demand testing</span>
-        <span class="rb b-build" style="left:25%;width:25%;top:0">Marketing</span>
-        <span class="rb b-build" style="left:8.333%;width:35.417%;top:28px">Planning</span>
-        <span class="rb b-build" style="left:37.5%;width:37.5%;top:56px">Daily coaching</span>
-      </div></div>
-      <div class="rm-row r2"><span class="rm-lab">Prove</span><div class="rm-track">
-        <span class="rb b-prove" style="left:8.333%;width:47.917%;top:0">Coherence: live demand test</span>
-        <span class="rb b-prove" style="left:56.25%;width:43.75%;top:0">Egypt: full lifecycle at scale</span>
-        <span class="rb b-prove" style="left:68.75%;width:18.75%;top:28px">M. Sun: memory test</span>
-      </div></div>
-      <div class="rm-row r1"><span class="rm-lab">Learn</span><div class="rm-track">
-        <span class="rb b-learn" style="left:8.333%;width:22.917%;top:0">Iceland &rarr; template</span>
-        <span class="rb b-learn" style="left:56.25%;width:18.75%;top:0">Coherence + Atomika</span>
-        <span class="rb b-learn" style="left:87.5%;width:12.5%;top:0">M. Sun + Egypt</span>
-      </div></div>
-      <div class="rm-row rg"><span class="rm-lab">Gates</span><div class="rm-track">
-        <span class="rm-gate" style="left:20.833%;top:0"><i></i><b>Oct 15</b> Iceland data locked</span>
-        <span class="rm-gate" style="left:54.062%;top:0"><i></i><b>Mar</b> Orion beta at Coherence</span>
-        <span class="rm-gate" style="left:34.375%;top:24px"><i></i><b>Dec 15</b> Planning go/no-go</span>
-        <span class="rm-gate" style="left:64.062%;top:24px"><i></i><b>May</b> Orion release at Atomika</span>
-        <span class="rm-gate right" style="left:95%;top:48px"><b>After Egypt</b> Decide: scale IMXP or offer Orion<i></i></span>
-      </div></div>
-      <div class="rm-today" style="left:28.67%"><span>Today</span></div>
-    </div>
-  </section>
+  <!-- 7 · beyond -->
+  <section class="slide" data-id="beyond"><div class="cv">
+<img class="bleed fade" src="media/v2/missions-header.jpg" alt="Earth from orbit with an eclipsed Sun beside it">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.95) 0%,rgba(6,14,25,.82) 28%,rgba(6,14,25,.45) 55%,rgba(6,14,25,.95) 100%)"></div>
+<div class="front">
+<p class="eyebrow in1">The horizon</p>
+<h2 class="in2">Gatherings that climb higher every year</h2>
+</div>
+<div class="spacer"></div>
+<div class="arc front in3">
+<div class="mile p1"><p class="mono">2028</p><p class="small">First community high-altitude flights</p></div>
+<div class="mile p2"><p class="mono">13 Apr 2029</p><p class="small">Apophis Gathering: the asteroid flyby, watched together</p></div>
+<div class="mile p3"><p class="mono">14 Apr 2033</p><p class="small">Mission '33: watch a total eclipse from lunar orbit</p></div>
+<div class="mile p4"><p class="mono">Beyond</p><p class="small">The first gathering beyond this planet</p></div>
+</div>
+<p class="body front in4" style="margin-top:56px;color:#fcfaf7">Every gathering on Earth is a rehearsal for the ones beyond it.</p>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 8 · FIAB VIDEO DEMO -->
-  <section class="slide photo dark center">
-    <div class="bg" style="background-image:url('media/festival-bg-poster.jpg')"></div>
-    <video class="bgvid" src="media/festival-bg.mp4" poster="media/festival-bg-poster.jpg"
-           muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.4) 45%,rgba(0,0,0,.7))"></div>
-    <div class="chip">Product</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <h2 class="st" style="max-width:none;color:#fff">Orion: Our Event Production Co-Pilot</h2>
-    <p class="st mt-s" style="max-width:none">AI-enhanced festival production, by IMXP. Live at Iceland Eclipse 2026.</p>
-    <div class="st videowrap">
-      <video id="fiab" src="media/fiab.mp4" poster="media/fiab-poster.png" playsinline preload="none"></video>
-      <button class="playbtn" id="playbtn" aria-label="Play demo"><span></span></button>
-    </div>
-  </section>
+  <!-- 8 · value -->
+  <section class="slide" data-id="value"><div class="cv">
+<img class="bleed fade" src="media/v2/flight-plan.jpg" alt="The Eclipse Missions flight plan: eclipses on Earth climbing to orbital flights, lunar orbit and the first gathering on the Moon" style="object-position:30% 50%">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.88) 0%,rgba(6,14,25,.45) 40%,rgba(6,14,25,.55) 100%)"></div>
+<p class="eyebrow front in1">The model</p>
+<h2 class="front in2">Every gathering builds on the last</h2>
+<div class="spacer"></div>
+<div class="ladder front in3">
+<div class="rung r1"><p class="n">01</p><h3>Gatherings</h3><p class="small">Passes, partnerships and a growing community.</p></div>
+<div class="rung r2"><p class="n">02</p><h3>Places</h3><p class="small">Sites built ahead of the shadow become permanent places that host gatherings every year.</p></div>
+<div class="rung r3"><p class="n">03</p><h3>Technology</h3><p class="small">What we learn running gatherings becomes tools other organizers use.</p></div>
+<div class="rung r4"><p class="n">04</p><h3>Ecosystem</h3><p class="small">Community, real estate and technology reinforcing each other on every path of totality.</p></div>
+</div>
+<p class="body front in4" style="margin-top:48px;color:#fcfaf7">Each mission starts further ahead, and so does the value.</p>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 9 · VISION -->
-  <section class="slide photo center">
-    <div class="bg" style="background-image:url('media/vision-bg-poster.jpg')"></div>
-    <video class="bgvid" src="media/vision-bg.mp4" poster="media/vision-bg-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="vignette"></div>
-    <div class="grain"></div>
-    <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.42) 45%,rgba(0,0,0,.66))"></div>
-    <div class="chip">Vision</div>
-    <div class="logo"><img src="imxp-logo.png" alt="" /></div>
-    <div class="st statement" style="font-size:clamp(1.5rem,3.3cqw,2.8rem)">IMXP brings humans into alignment with themselves, each other, our planet, and the cosmos</div>
-  </section>
+  <!-- 9 · team -->
+  <section class="slide" data-id="team"><div class="cv">
+<img class="bleed fade" src="media/v2/founder.jpg" alt="Mitch Morales being interviewed in the field in Iceland" style="object-position:60% 50%">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.95) 0%,rgba(6,14,25,.9) 55%,rgba(6,14,25,.78) 100%)"></div>
+<p class="eyebrow front in1">The people</p>
+<div class="front" style="display:flex;gap:96px;align-items:flex-start;flex:1">
+<div style="width:860px">
+<div class="in2" style="display:flex;gap:36px;align-items:center;margin-bottom:28px">
+<img src="media/v2/mitch.jpg" alt="Portrait of Mitch Morales" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:3px solid #50e3ff">
+<div><h2 style="margin:0 0 10px">Mitch Morales</h2><p class="mono" style="color:#50e3ff">Founder &amp; CEO</p></div>
+</div>
+<p class="body in3" style="font-size:30px;max-width:none">Mitch has spent the last 20+ years building at the intersection of experience and technology. Through that experience he has developed a process of solving problems with community and code.</p>
+<div class="in3" style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px;margin-top:40px">
+<div class="cell"><p class="big" style="font-size:44px;margin-bottom:8px;white-space:nowrap">$20M</p><p class="small">Texas Eclipse revenue from 38K people</p></div>
+<div class="cell"><p class="big" style="font-size:44px;margin-bottom:8px;white-space:nowrap">$10M</p><p class="small">Entertainment fund deployed with Unknown Ventures</p></div>
+<div class="cell"><p class="big" style="font-size:44px;margin-bottom:8px;white-space:nowrap">$2M → $200M</p><p class="small">360training revenue growth (exited)</p></div>
+<div class="cell"><p class="big" style="font-size:44px;margin-bottom:8px;white-space:nowrap">$50M</p><p class="small">Asset portfolio managed with Kona (acquired)</p></div>
+</div>
+</div>
+<div class="in4" style="flex:1;display:flex;flex-direction:column;gap:36px;align-self:center">
+<div class="pillar"><p class="k">A small core team</p><p class="d"><b style="color:#fcfaf7;font-weight:400">Production, community and the builders behind Orion,</b> working as one crew across every gathering.</p></div>
+<div class="pillar"><p class="k">The Trilogy Council</p><p class="d"><b style="color:#fcfaf7;font-weight:400">Advisors who guide each mission</b> and how we show up in each place, on its own terms.</p></div>
+<div class="pillar far"><p class="k">Community-led initiatives</p><p class="d"><b style="color:#fcfaf7;font-weight:400">Eclipse Seekers who build alongside us,</b> from The Portal's residents to the community shaping Australasia 2028.</p></div>
+</div>
+</div>
+<img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
+  </div></section>
 
-  <!-- 10 · CONNECT -->
-  <section class="slide photo center s10">
-    <div class="bg" style="background-image:url('media/photos/dorothy-space-eclipse.jpg');background-position:38% 42%"></div>
-    <div class="shade" style="background:radial-gradient(40% 36% at 50% 50%, rgba(0,0,0,.6), transparent 78%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.24) 40%,rgba(0,0,0,.72) 100%)"></div>
-    <img class="st coverlogo" src="imxp-logo.png" alt="IMXP" />
-    <div class="st tagbox">Realigning our Civilization<br/>with the Cosmos</div>
-    <div class="st mt" style="font-family:var(--disp);font-weight:800;font-size:clamp(1.3rem,2.6vw,2.2rem)">Let&rsquo;s Connect</div>
-    <div class="st mt-s" style="font-family:var(--disp);font-weight:600;font-size:clamp(.85rem,1.4vw,1.15rem)">
-      Mitch Morales · <a href="mailto:mitch@imxp.org" style="color:#fff;text-decoration:underline">mitch@imxp.org</a>
-    </div>
-  </section>
+  <!-- 10 · close -->
+  <section class="slide" data-id="close"><div class="cv">
+<img class="bleed fade" src="media/v2/cover.jpg" alt="Engraved-style Earth at night with an eclipsed Sun overhead">
+<div class="shade-up"></div>
+<p class="plus" style="left:1768px;top:96px">+</p>
+<img class="logo front in1" src="media/v2/imxp-lockup.png" alt="IMXP Immersive Experiences">
+<div class="spacer"></div>
+<div class="front">
+<p class="eyebrow in1">Vision</p>
+<h2 class="in2" style="width:1487px;box-sizing:border-box">IMXP brings people into alignment with themselves, our planet, and the cosmos</h2>
+<p class="closer in3">Build this with us.</p>
+<p class="mono in4" style="margin-top:40px;color:#fcfaf7">Mitch Morales · mitch@imxp.org</p>
+</div>
+  </div></section>
 
 </div>
 </div></div>
@@ -897,6 +1010,10 @@ go(start>=1&&start<=slides.length?start-1:0);
   });
   email.focus();
 })();
+</script>
+<script>
+/* v2: zoom the fixed 1920x1080 slide canvases to the stage (760-wide reflow on upright phones) */
+(function(){const st=document.getElementById('stage');function fit(){const port=matchMedia('(max-width:1024px) and (orientation:portrait)').matches;st.style.setProperty('--s',(st.clientWidth/(port?760:1920)).toFixed(4));}fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));})();
 </script>
 </body>
 </html>
