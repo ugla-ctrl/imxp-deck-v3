@@ -600,6 +600,19 @@
   .cv .logo-sm{left:auto!important;right:48px;top:28px}
   .cv .plus{display:none}
   .cv .spacer{flex:0 0 48px}
+  /* headlines always wrap inside the phone width */
+  .cv h2,.cv h2[style]{width:auto!important;max-width:100%!important;white-space:normal!important}
+  /* three-up rows stack instead of leaving an orphan card */
+  .cv .pillars,.cv div[style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
+  /* tall photo tiles (press, Orion) become a compact row */
+  .cv div[style*="display:flex"]:has(> div > img[style*="height:420px"]),.cv div[style*="display:flex"]:has(> img[style*="height:440px"]){flex-direction:row!important;gap:12px!important}
+  .cv div:has(> img[style*="height:420px"]),.cv div:has(> video[style*="height:420px"]){flex:1 1 0!important;min-width:0}
+  .cv img[style*="height:420px"]:not(.bleed):not(.logo-sm):not(.logo),.cv video[style*="height:420px"]{height:260px!important;object-fit:cover!important}
+  .cv img[style*="height:440px"]:not(.bleed):not(.logo-sm):not(.logo){flex:1 1 0;min-width:0;width:auto!important;height:280px!important;object-fit:cover!important}
+  /* cover and close: keep text readable over the engraved art */
+  .cv .shade-up{background:linear-gradient(0deg,rgba(6,14,25,.97) 0%,rgba(6,14,25,.9) 60%,rgba(6,14,25,.6) 100%)!important}
+  .cv:has(> .shade-up) > img.bleed{opacity:.45}
+  .cv p[style*="width:"]{width:auto!important;max-width:100%!important}
 }
 
 /* email gate: visual refresh only (markup, copy and script untouched) */
