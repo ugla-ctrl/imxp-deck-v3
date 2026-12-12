@@ -457,9 +457,6 @@
   #gate .fine{color:rgba(255,255,255,.35);font-size:11px;margin-top:16px;line-height:1.5}
 
   @media (max-width:1024px) and (orientation:portrait){
-[data-id="iceland"] .cv .proof-vid{padding-bottom:40px!important}
-[data-id="iceland"] .cv .proof-vid .pv-shade{background:linear-gradient(180deg,rgba(15,29,43,.95) 0%,rgba(15,29,43,.9) 55%,rgba(15,29,43,.35) 100%)!important}
-[data-id="iceland"] .cv .proof-vid .pv-link{font-size:11px!important;right:12px!important;bottom:10px!important}
 
 [data-id="value"] .cv .val-row{flex-direction:column!important;gap:22px!important}
 [data-id="value"] .cv .val-photos{width:auto!important;flex-direction:row!important;gap:12px!important}
@@ -730,8 +727,8 @@
 
   <!-- 3 · iceland -->
   <section class="slide" data-id="iceland"><div class="cv">
-<img class="bleed fade" src="media/v2/iceland-crowd.jpg" alt="Iceland Eclipse crowd gathered around musicians, with the Snaefellsjokull glacier behind">
-<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.93) 0%,rgba(6,14,25,.74) 48%,rgba(6,14,25,.93) 100%)"></div>
+<video class="bleed fade autoplay-slide" muted loop playsinline preload="none" poster="media/iceland/drone-site-poster.jpg" aria-label="Aerial footage of the Iceland Eclipse site" style="object-fit:cover"><source src="media/iceland/drone-site.mp4" type="video/mp4"></video>
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.9) 0%,rgba(6,14,25,.62) 48%,rgba(6,14,25,.9) 100%)"></div>
 <p class="eyebrow front in1">The proof</p>
 <h2 class="front in2">We created <em>the</em> celestial gathering of 2026</h2>
 <p class="mono front in2" style="margin-bottom:48px">Iceland Eclipse · Snæfellsnes Peninsula · 11 to 15 August 2026</p>
@@ -741,14 +738,11 @@
 <div class="cell"><p class="big" style="width:280px;box-sizing:border-box">$6M+</p><p class="small">Revenue in year one</p></div>
 <div class="cell"><p class="big">$500K+</p><p class="small">In partnerships from 16 partners</p></div>
 </div>
-<div class="front in4 proof-vid" style="margin-top:48px;display:flex;align-items:center;gap:64px;background:#0f1d2b;border-left:6px solid #50e3ff;padding:36px 48px;position:relative;overflow:hidden;flex:none">
-<video class="autoplay-slide" muted loop playsinline preload="none" poster="media/iceland/drone-site-poster.jpg" aria-label="Aerial footage of the Iceland Eclipse site" style="position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 40%;z-index:0"><source src="media/iceland/drone-site.mp4" type="video/mp4"></video>
-<div class="pv-shade" style="position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(15,29,43,.96) 0%,rgba(15,29,43,.92) 46%,rgba(15,29,43,.6) 70%,rgba(15,29,43,.5) 100%)"></div>
-<a class="mono pv-link" href="https://recap.icelandeclipse.com" target="_blank" rel="noopener" style="position:absolute;right:20px;bottom:14px;z-index:2;font-size:17px;color:#50e3ff;text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.9)">See the Iceland recap ↗</a>
-<div style="flex:1;position:relative;z-index:1"><p class="mono" style="color:#50e3ff;margin-bottom:12px">A month-long analog space mission</p><h3 style="font-size:48px;font-weight:400;margin:0 0 12px">The Portal</h3><p class="small" style="color:#fcfaf7;font-size:30px">About 50 artists, scientists and builders lived and built on the peninsula for a month before the gates opened. Much of the festival was their work, and its archive is bound for space.</p></div>
-<div style="width:440px;flex-shrink:0;position:relative;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.85)"><p class="big" style="margin:0 0 8px;white-space:nowrap">30 days</p><p class="small" style="color:#fcfaf7">Lived and built on site before the festival</p></div>
+<div class="front in4" style="margin-top:48px;display:flex;align-items:center;gap:64px;background:rgba(15,29,43,.88);border-left:6px solid #50e3ff;padding:36px 48px">
+<div style="flex:1"><p class="mono" style="color:#50e3ff;margin-bottom:12px">A month-long analog space mission</p><h3 style="font-size:48px;font-weight:400;margin:0 0 12px">The Portal</h3><p class="small" style="color:#fcfaf7;font-size:30px">About 50 artists, scientists and builders lived and built on the peninsula for a month before the gates opened. Much of the festival was their work, and its archive is bound for space.</p></div>
+<div style="width:440px;flex-shrink:0"><p class="big" style="margin:0 0 8px;white-space:nowrap">30 days</p><p class="small">Lived and built on site before the festival</p></div>
 </div>
-<p class="mono front in4" style="margin-top:28px">With the United Nations, NASA, OpenAI, MAPS and Playing for Change</p>
+<div class="front in4" style="margin-top:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px 32px;flex-wrap:wrap"><p class="mono" style="margin:0">With the United Nations, NASA, OpenAI, MAPS and Playing for Change</p><a class="mono" href="https://recap.icelandeclipse.com" target="_blank" rel="noopener" style="color:#50e3ff;text-decoration:none">See the Iceland recap ↗</a></div>
 <img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
   </div></section>
 
