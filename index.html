@@ -1180,7 +1180,7 @@ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>se
   function email(){try{return localStorage.getItem(EMAIL_KEY)||null;}catch(_){return null;}}
   function ask(q){
     q=(q||'').trim(); if(!q||busy)return;
-    busy=true; send.disabled=true; input.value=''; chips.style.display='none';
+    busy=true; send.disabled=true; if(window.OrionGuide)OrionGuide.talk(true); input.value=''; chips.style.display='none';
     add('user',q); var w=add('assistant','Thinking…','wait');
     fetch(URL_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({mode:MODE,question:q,email:email(),history:history})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
@@ -1193,8 +1193,107 @@ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>se
         else msg='Something went wrong on my side. Try again in a moment, or email mitch@imxp.org.';
         w.classList.remove('wait'); w.textContent=msg;
       },function(){w.classList.remove('wait');w.textContent='I could not connect just now. Try again in a moment, or email mitch@imxp.org.';})
-      .then(function(){busy=false;send.disabled=false;log.scrollTop=log.scrollHeight;});
+      .then(function(){busy=false;send.disabled=false;if(window.OrionGuide)OrionGuide.talk(false);log.scrollTop=log.scrollHeight;});
   }
+})();
+</script>
+<!-- ORION GUIDE: animated character bottom-left, ported from orion.imxp.org. Tap opens Ask Orion. -->
+<style>
+#og{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:1000;pointer-events:none;--ink:#FCFAF7;--bg:#060E19;--turq:#50E3FF}
+#og.og-off{display:none}
+#og .og-bot{pointer-events:auto;width:84px;height:auto;padding:0;border:0;background:none;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+#og .og-bot svg{width:100%;height:auto;display:block;overflow:visible}
+#og .limb{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;fill:none}
+#og .jt,#og .hand{fill:var(--ink)}
+#og .foot{stroke:var(--ink);stroke-width:3.6;stroke-linecap:round}
+#og .shell{fill:var(--ink)}
+#og .star{fill:var(--bg)}
+#og .glow{fill:var(--turq);opacity:0;transition:opacity .3s}
+#og g{transform-origin:0 0}
+#og .j1,#og .j2,#og .eye{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+#og .blinker{animation:og-blink 4.6s infinite}
+@keyframes og-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+#og .bot{animation:og-bob 3.2s ease-in-out infinite}
+@keyframes og-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#og.p-wave .armR .j2{animation:og-wave .9s ease-in-out infinite alternate}
+@keyframes og-wave{from{transform:rotate(-38deg)}to{transform:rotate(22deg)}}
+#og.p-point .armR .j1{animation:og-jab 2.8s ease-in-out infinite}
+@keyframes og-jab{0%,100%{transform:rotate(-92deg)}50%{transform:rotate(-99deg)}}
+#og.talking .glow{animation:og-speak .5s ease-in-out infinite alternate}
+@keyframes og-speak{from{opacity:.5}to{opacity:1}}
+#og.p-talk .armL .j1{animation:og-gest 1.6s ease-in-out infinite alternate}
+@keyframes og-gest{from{transform:rotate(48deg)}to{transform:rotate(72deg)}}
+#og.p-float .bot{animation:og-drift 6s ease-in-out infinite}
+@keyframes og-drift{0%,100%{transform:translate(0,0) rotate(-9deg)}50%{transform:translate(0,-10px) rotate(9deg)}}
+#ao-open{left:calc(max(14px,env(safe-area-inset-left,0px)) + 80px)!important;bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}
+@media (max-width:1024px) and (orientation:portrait),(max-width:640px){
+#og{left:max(8px,env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#og .og-bot{width:50px}
+#ao-open{display:none!important}
+#og .og-bot{position:relative}
+#og .og-bot::after{content:'';position:absolute;top:20%;left:68%;width:8px;height:8px;border-radius:50%;background:#80FCA7;box-shadow:0 0 10px #80FCA7}
+}
+@media (prefers-reduced-motion: reduce){#og *{animation:none!important;transition:none!important}}
+</style>
+<div id="og">
+  <button class="og-bot" type="button" aria-label="Orion, IMXP's guide. Tap to ask a question."><svg viewBox="-110 -110 220 230" aria-hidden="true"></svg></button>
+</div>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg', root=document.getElementById('og'), svg=root.querySelector('svg');
+  var POSES={
+    idle: {ra:[-16,8],la:[16,-8],rl:[-4,2],ll:[4,-2],eye:[0,0]},
+    wave: {ra:[-150,-10],la:[18,-10],rl:[-5,2],ll:[5,-2],eye:[7,-7]},
+    point:{ra:[-92,-4],la:[20,-14],rl:[-10,6],ll:[6,-2],eye:[12,-1]},
+    talk: {ra:[-22,30],la:[60,-50],rl:[-4,2],ll:[4,-2],eye:[3,-3]},
+    float:{ra:[-120,40],la:[120,-40],rl:[-24,30],ll:[28,-36],eye:[-4,-6]}
+  };
+  var POSE_BY_ID={cover:'wave',why:'talk',iceland:'point',insight:'talk',orion:'point',missions:'float',value:'talk',beyond:'point',team:'wave',close:'wave'};
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  var J={};
+  function limb(parent,name,x,y,L1,L2,end){
+    var r=el('g',{'class':name,transform:'translate('+x+','+y+')'},parent);
+    var j1=el('g',{'class':'j1'},r); el('line',{'class':'limb',x1:0,y1:0,x2:0,y2:L1},j1);
+    var k=el('g',{transform:'translate(0,'+L1+')'},j1); var j2=el('g',{'class':'j2'},k); el('line',{'class':'limb',x1:0,y1:0,x2:0,y2:L2},j2);
+    if(end==='hand')el('circle',{'class':'hand',cx:0,cy:L2+1,r:4.2},j2); else el('line',{'class':'foot',x1:-5,y1:L2,x2:7,y2:L2},j2);
+    el('circle',{'class':'jt',cx:0,cy:0,r:3.2},k); el('circle',{'class':'jt',cx:0,cy:0,r:3.4},r);
+    J[name]=[j1,j2];
+  }
+  var STAR='M0,-27 C1.1,-9 1.6,-2.4 3.2,-1.6 C5,-0.8 11,-0.4 27,0 C11,0.4 5,0.8 3.2,1.6 C2.4,2.4 1.1,9 0,27 C-1.1,9 -2.4,2.4 -3.2,1.6 C-5,0.8 -11,0.4 -27,0 C-11,-0.4 -5,-0.8 -3.2,-1.6 C-1.6,-2.4 -1.1,-9 0,-27 Z';
+  var bot=el('g',{'class':'bot'},svg), g=el('g',{transform:'translate(0,-6)'},bot);
+  limb(g,'legL',-19,40,30,30,'foot'); limb(g,'legR',19,40,30,30,'foot');
+  limb(g,'armL',-44,8,27,25,'hand'); limb(g,'armR',44,8,27,25,'hand');
+  el('rect',{'class':'shell',x:-48,y:-48,width:96,height:96,rx:24},g);
+  var eye=el('g',{'class':'eye'},g), bl=el('g',{'class':'blinker'},eye);
+  el('path',{'class':'star',d:STAR},bl); el('path',{'class':'glow',d:STAR},bl);
+  function rot(e,a){e.style.transform='rotate('+a+'deg)';}
+  var talking=false;
+  function pose(name){
+    var P=POSES[name]||POSES.idle;
+    root.className='p-'+name+(talking?' talking':'');
+    rot(J.armR[0],P.ra[0]);rot(J.armR[1],P.ra[1]);rot(J.armL[0],P.la[0]);rot(J.armL[1],P.la[1]);
+    rot(J.legR[0],P.rl[0]);rot(J.legR[1],P.rl[1]);rot(J.legL[0],P.ll[0]);rot(J.legL[1],P.ll[1]);
+    eye.style.transform='translate('+P.eye[0]+'px,'+P.eye[1]+'px)';
+  }
+  var last='',glowT=0,waveT=0,gate=document.getElementById('gate'),box=document.getElementById('ao');
+  function glow(){root.classList.add('talking');clearTimeout(glowT);glowT=setTimeout(function(){if(!talking)root.classList.remove('talking');},1400);}
+  function current(){var a=document.querySelector('.slide.active');return a?a.getAttribute('data-id'):'cover';}
+  function update(force){
+    var off=gate&&!gate.classList.contains('hide'); root.classList.toggle('og-off',!!off);
+    if(box&&!box.hidden){if(last!=='chat'||force){last='chat';pose('talk');}return;}
+    var id=current(); if(id===last&&!force)return; last=id; pose(POSE_BY_ID[id]||'idle'); glow();
+  }
+  window.OrionGuide={talk:function(on){talking=!!on;root.classList.toggle('talking',talking);},update:update};
+  root.querySelector('.og-bot').addEventListener('click',function(e){
+    e.stopPropagation(); var b=document.getElementById('ao-open');
+    if(box&&box.hidden&&b){b.click();} pose('wave'); glow(); clearTimeout(waveT);
+    waveT=setTimeout(function(){update(true);},1800);
+  });
+  var mo=new MutationObserver(function(){update(false);});
+  document.querySelectorAll('.slide').forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});});
+  if(gate)mo.observe(gate,{attributes:true,attributeFilter:['class']});
+  if(box)mo.observe(box,{attributes:true,attributeFilter:['hidden']});
+  pose('idle'); setTimeout(function(){update(true);},700);
 })();
 </script>
 </body>
