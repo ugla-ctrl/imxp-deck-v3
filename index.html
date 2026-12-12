@@ -625,6 +625,10 @@
   [data-id="why"] .cv .front.in3{row-gap:22px!important}
   [data-id="why"] .cv .front.in3>div{padding-top:16px!important}
   [data-id="why"] .cv .front.in3 h3{margin-bottom:6px}
+  /* why: portrait crop of the 16:9 art was all black space; place the eclipse in the empty lower-right corner instead */
+  [data-id="why"] .cv{overflow:hidden!important}
+  [data-id="why"] .cv>img.bleed{opacity:1!important;top:56%!important;height:72%!important;object-position:72% 40%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+  [data-id="why"] .cv .shade-up{background:linear-gradient(180deg,rgba(6,14,25,.6) 0%,rgba(6,14,25,.35) 55%,rgba(6,14,25,.2) 100%)!important}
 }
 
 /* email gate: visual refresh only (markup, copy and script untouched) */
