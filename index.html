@@ -625,9 +625,19 @@
   [data-id="why"] .cv .front.in3{row-gap:22px!important}
   [data-id="why"] .cv .front.in3>div{padding-top:16px!important}
   [data-id="why"] .cv .front.in3 h3{margin-bottom:6px}
+  /* team: undo the generic phone rules that blew photos up to full width and stacked logos one per line */
+  [data-id="team"] .cv .in2[style*="display:flex"]{flex-direction:row!important;align-items:center!important;gap:24px!important}
+  [data-id="team"] .cv .in2 img:not(.bleed):not(.logo-sm):not(.logo){width:120px!important;height:120px!important;flex:0 0 120px}
+  [data-id="team"] .cv .explogos>div{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:20px 30px!important}
+  [data-id="team"] .cv .explogos img{width:auto!important;height:52px!important;max-height:52px!important;max-width:140px!important;object-fit:contain}
+  [data-id="team"] .cv .teamrow{grid-template-columns:repeat(4,1fr)!important;gap:18px 12px!important}
+  [data-id="team"] .cv .teamrow:has(>:nth-child(5)){grid-template-columns:repeat(5,1fr)!important}
+  [data-id="team"] .cv .teamrow img{width:108px!important;height:108px!important;max-width:100%!important;aspect-ratio:1;object-fit:cover!important;border-radius:50%}
+  [data-id="team"] .cv .teamrow p{font-size:20px!important;line-height:1.25!important}
+  [data-id="team"] .cv .teamrow p.mono,[data-id="team"] .cv .teamrow p:nth-of-type(2){font-size:15px!important;letter-spacing:.06em!important}
   /* why: portrait crop of the 16:9 art was all black space; place the eclipse in the empty lower-right corner instead */
   [data-id="why"] .cv{overflow:hidden!important}
-  [data-id="why"] .cv>img.bleed{opacity:1!important;top:56%!important;height:72%!important;object-position:72% 40%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+  [data-id="why"] .cv>img.bleed{opacity:1!important;top:auto!important;bottom:-40%!important;height:72%!important;object-position:72% 40%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
   [data-id="why"] .cv .shade-up{background:linear-gradient(180deg,rgba(6,14,25,.6) 0%,rgba(6,14,25,.35) 55%,rgba(6,14,25,.2) 100%)!important}
 }
 
@@ -1070,9 +1080,10 @@ go(start>=1&&start<=slides.length?start-1:0);
 /* phones: shrink each slide just enough that it fits the screen without scrolling (down to 85% of normal size); longer slides keep scrolling */
 function fitSlides(port){const W=st.clientWidth,H=st.clientHeight,base=W/760;
 document.querySelectorAll('.slide>.cv').forEach(cv=>{['zoom','width','min-height'].forEach(p=>cv.style.removeProperty(p));if(!port)return;
+const bg=[...cv.querySelectorAll(':scope>.bleed,:scope>.shade,:scope>.shade-up')];bg.forEach(e=>e.style.display='none');
 let z=base;for(let i=0;i<5;i++){cv.style.setProperty('zoom',z);cv.style.setProperty('width',(W/z)+'px','important');cv.style.setProperty('min-height','0','important');
 const h=cv.scrollHeight*z;if(h<=H+1)break;const nz=Math.max(base*.85,z*H/h*.985);if(nz>=z-1e-4){z=base;cv.style.setProperty('zoom',z);cv.style.setProperty('width',(W/z)+'px','important');break;}z=nz;}
-cv.style.setProperty('min-height',(H/z)+'px','important');});}
+bg.forEach(e=>e.style.display='');cv.style.setProperty('min-height',(H/z)+'px','important');});}
 function fit(){const port=matchMedia('(max-width:1024px) and (orientation:portrait)').matches;st.style.setProperty('--s',(st.clientWidth/(port?760:1920)).toFixed(4));fitSlides(port);}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();
 </script>
