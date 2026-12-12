@@ -614,6 +614,17 @@
   .cv .shade-up{background:linear-gradient(0deg,rgba(6,14,25,.97) 0%,rgba(6,14,25,.9) 60%,rgba(6,14,25,.6) 100%)!important}
   .cv:has(> .shade-up) > img.bleed{opacity:.45}
   .cv p[style*="width:"]{width:auto!important;max-width:100%!important}
+  /* cover: tighter stack so the logo and all three pillars fit one phone screen */
+  [data-id="cover"] .cv h1{margin-bottom:40px!important}
+  [data-id="cover"] .cv .pillars{gap:22px!important}
+  [data-id="cover"] .cv .pillar{padding-top:18px}
+  [data-id="cover"] .cv .pillar .v{font-size:46px;margin-bottom:8px}
+  /* no single word left hanging on its own line */
+  .cv .pillar .d,.cv .small,.cv .body,.cv h2{text-wrap:pretty}
+  /* why: tighter timeline so the Experiential Age row is not cut off */
+  [data-id="why"] .cv .front.in3{row-gap:22px!important}
+  [data-id="why"] .cv .front.in3>div{padding-top:16px!important}
+  [data-id="why"] .cv .front.in3 h3{margin-bottom:6px}
 }
 
 /* email gate: visual refresh only (markup, copy and script untouched) */
@@ -1051,7 +1062,15 @@ go(start>=1&&start<=slides.length?start-1:0);
 </script>
 <script>
 /* v2: zoom the fixed 1920x1080 slide canvases to the stage (760-wide reflow on upright phones) */
-(function(){const st=document.getElementById('stage');function fit(){const port=matchMedia('(max-width:1024px) and (orientation:portrait)').matches;st.style.setProperty('--s',(st.clientWidth/(port?760:1920)).toFixed(4));}fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));})();
+(function(){const st=document.getElementById('stage');
+/* phones: shrink each slide just enough that it fits the screen without scrolling (down to 85% of normal size); longer slides keep scrolling */
+function fitSlides(port){const W=st.clientWidth,H=st.clientHeight,base=W/760;
+document.querySelectorAll('.slide>.cv').forEach(cv=>{['zoom','width','min-height'].forEach(p=>cv.style.removeProperty(p));if(!port)return;
+let z=base;for(let i=0;i<5;i++){cv.style.setProperty('zoom',z);cv.style.setProperty('width',(W/z)+'px','important');cv.style.setProperty('min-height','0','important');
+const h=cv.scrollHeight*z;if(h<=H+1)break;const nz=Math.max(base*.85,z*H/h*.985);if(nz>=z-1e-4){z=base;cv.style.setProperty('zoom',z);cv.style.setProperty('width',(W/z)+'px','important');break;}z=nz;}
+cv.style.setProperty('min-height',(H/z)+'px','important');});}
+function fit(){const port=matchMedia('(max-width:1024px) and (orientation:portrait)').matches;st.style.setProperty('--s',(st.clientWidth/(port?760:1920)).toFixed(4));fitSlides(port);}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
