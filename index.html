@@ -402,6 +402,26 @@
   .playbtn span::after{content:'';margin-left:6px;border-style:solid;border-width:13px 0 13px 22px;
     border-color:transparent transparent transparent #0b0b0f}
 
+
+  /* Eclipse Missions card on the close slide */
+  .em-card{position:absolute;right:150px;bottom:72px;z-index:3;width:640px;display:flex;gap:24px;align-items:center;padding:16px;border:1px solid rgba(252,250,247,.35);background:rgba(6,14,25,.55);text-decoration:none;color:#fcfaf7;max-width:860px}
+  .em-card img{width:240px;height:112px;object-fit:cover;flex:0 0 240px}
+  .em-card .k{font-family:var(--mono,monospace);font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:#9fb3c8;margin:0 0 8px}
+  .em-card .t{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .em-card .go{font-family:var(--mono,monospace);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:#f2a65a;margin:0}
+  .em-card:hover{border-color:#f2a65a}
+  /* Orion demo video */
+  .orion-demo .od-frame{position:relative;aspect-ratio:16/9;background:#000;border:2px solid rgba(80,227,255,.55);overflow:hidden}
+  .orion-demo video{width:100%;height:100%;object-fit:cover;display:block}
+  .orion-demo .od-play{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:2px solid #50e3ff;background:rgba(6,14,25,.6);cursor:pointer}
+  .orion-demo .od-play::after{content:"";position:absolute;left:42px;top:30px;border-left:38px solid #50e3ff;border-top:25px solid transparent;border-bottom:25px solid transparent}
+  .orion-demo .od-play.gone{display:none}
+  .orion-demo .od-cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-family:var(--mono,monospace);font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#9fb3c8}
+  .orion-demo .od-cap a{color:#50e3ff;text-decoration:none}
+  /* 2027 slate tiles link to the event pages */
+  a.slate-ev{color:inherit;text-decoration:none;display:block}
+  a.slate-ev .go{font-family:var(--mono,monospace);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#50e3ff;margin-top:8px}
+  a.slate-ev:hover img{filter:brightness(1.15)}
   /* nav chrome */
   #dots{position:fixed;bottom:clamp(12px,2.2vh,20px);left:50%;transform:translateX(-50%);z-index:9;
     display:flex;gap:8px;max-width:80vw;flex-wrap:wrap;justify-content:center}
@@ -625,6 +645,10 @@
   [data-id="why"] .cv .front.in3{row-gap:22px!important}
   [data-id="why"] .cv .front.in3>div{padding-top:16px!important}
   [data-id="why"] .cv .front.in3 h3{margin-bottom:6px}
+  [data-id="orion"] .cv .orion-demo{width:100%!important}
+  .cv a.em-card{position:static!important;width:auto!important;margin-top:40px;flex-direction:column!important;align-items:flex-start!important}
+  .cv a.em-card img{width:100%!important;height:auto!important;flex:none!important}
+  [data-id="orion"] .cv .orion-demo video{height:100%!important}
   /* team: undo the generic phone rules that blew photos up to full width and stacked logos one per line */
   [data-id="team"] .cv .in2[style*="display:flex"]{flex-direction:row!important;align-items:center!important;gap:24px!important}
   [data-id="team"] .cv .in2 img:not(.bleed):not(.logo-sm):not(.logo){width:120px!important;height:120px!important;flex:0 0 120px}
@@ -759,9 +783,9 @@
 <div class="step"><p class="n">03</p><p class="t"><b>Remembers every decision</b>, so each event starts ahead of the last.</p></div>
 </div>
 </div>
-<div class="in3" style="display:flex;gap:24px">
-<img src="media/v2/build-crew.jpg" alt="The Iceland Eclipse build crew in front of bell tents, with Snaefellsjokull behind" style="width:330px;height:440px;object-fit:cover">
-<img src="media/v2/ceremony-aerial.jpg" alt="Aerial view of a ceremony crowd at Iceland Eclipse" style="width:330px;height:440px;object-fit:cover">
+<div class="in3 orion-demo" style="width:700px">
+<div class="od-frame"><video id="orionVid" preload="none" playsinline poster="media/orion/orion-demo-poster.jpg" aria-label="Orion demo"><source src="media/orion/fiab.mp4" type="video/mp4"></video><button type="button" class="od-play" aria-label="Play the Orion demo"></button></div>
+<p class="od-cap"><span>Watch the Orion demo · 3 min</span><a href="https://orion.imxp.org" target="_blank" rel="noopener">orion.imxp.org ↗</a></p>
 </div>
 </div>
 <div class="spacer"></div>
@@ -828,10 +852,10 @@
 <div class="front in3" style="background:rgba(6,14,25,.72);border-left:4px solid #50e3ff;padding:28px 36px">
 <p class="mono" style="color:#50e3ff;margin-bottom:20px">Next up · The 2027 slate</p>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px">
-<div><img src="media/events/coherence.jpg" alt="Coherence in Austin, March 2027" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">Mar 20–22</p><h3>Coherence</h3><p class="small">Austin, Texas</p></div>
-<div><img src="media/events/atomika.jpg" alt="ATOMIKA" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">May 7–9</p><h3>ATOMIKA</h3><p class="small">Roswell, New Mexico</p></div>
-<div><img src="media/events/midnight.jpg" alt="Midnight Sun in Reykjavik" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">July</p><h3>Midnight Sun</h3><p class="small">Reykjavík, Iceland</p></div>
-<div><img src="media/events/egypt.jpg" alt="Egypt Eclipse, 30 July to 9 August 2027" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">Jul 30–Aug 9</p><h3>Egypt Eclipse</h3><p class="small">Luxor and the Nile</p></div>
+<a class="slate-ev" href="events/#coherence" target="_blank" rel="noopener"><img src="media/events/coherence.jpg" alt="Coherence in Austin, March 2027" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">Mar 20–22</p><h3>Coherence</h3><p class="small">Austin, Texas</p><p class="go">Event details →</p></a>
+<a class="slate-ev" href="events/#atomika" target="_blank" rel="noopener"><img src="media/events/atomika.jpg" alt="ATOMIKA" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">May 7–9</p><h3>ATOMIKA</h3><p class="small">Roswell, New Mexico</p><p class="go">Event details →</p></a>
+<a class="slate-ev" href="events/#midnight" target="_blank" rel="noopener"><img src="media/events/midnight.jpg" alt="Midnight Sun in Reykjavik" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">July</p><h3>Midnight Sun</h3><p class="small">Reykjavík, Iceland</p><p class="go">Event details →</p></a>
+<a class="slate-ev" href="events/#egypt" target="_blank" rel="noopener"><img src="media/events/egypt.jpg" alt="Egypt Eclipse, 30 July to 9 August 2027" style="width:100%;height:140px;object-fit:cover;margin-bottom:12px"><p class="mono" style="color:#fcfaf7">Jul 30–Aug 9</p><h3>Egypt Eclipse</h3><p class="small">Luxor and the Nile</p><p class="go">Event details →</p></a>
 </div>
 </div>
 <div class="spacer"></div>
@@ -888,6 +912,7 @@
 <p class="closer in3">Build this with us.</p>
 <p class="mono in4" style="margin-top:40px;color:#fcfaf7">Mitch Morales · mitch@imxp.org</p>
 </div>
+<a class="em-card in4" href="https://eclipsemissions.com" target="_blank" rel="noopener"><img src="media/eclipse-missions-thumb.jpg" alt="The Eclipse Missions flight plan"><div><p class="k">Beyond 2030</p><p class="t">The Eclipse Missions: watch Earth eclipse the Sun from the Moon</p><p class="go">Explore the missions ↗</p></div></a>
   </div></section>
 
 </div>
@@ -959,6 +984,11 @@ go(start>=1&&start<=slides.length?start-1:0);
 
 /* preload neighbour photos */
 ['media/photos/eclipse-sky.jpg','media/photos/ceremony.jpg'].forEach(u=>{const im=new Image();im.src=u;});
+
+/* Orion demo: click to play with sound; pause when leaving the slide */
+(function(){const v=document.getElementById('orionVid');if(!v)return;const b=v.parentNode.querySelector('.od-play');
+b.addEventListener('click',e=>{e.stopPropagation();v.controls=true;b.classList.add('gone');v.play().catch(()=>{});});
+new MutationObserver(()=>{if(!v.closest('.slide').classList.contains('active'))v.pause();}).observe(v.closest('.slide'),{attributes:true,attributeFilter:['class']});})();
 
 /* video: click to play with sound */
 (function(){
@@ -1086,6 +1116,86 @@ const h=cv.scrollHeight*z;if(h<=H+1)break;const nz=Math.max(base*.85,z*H/h*.985)
 bg.forEach(e=>e.style.display='');cv.style.setProperty('min-height',(H/z)+'px','important');});}
 function fit(){const port=matchMedia('(max-width:1024px) and (orientation:portrait)').matches;st.style.setProperty('--s',(st.clientWidth/(port?760:1920)).toFixed(4));fitSlides(port);}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();
+</script>
+<!-- ============================================================
+     ASK ORION
+     Bottom-left chat. Questions go to the ask-imxp-deck Supabase function, which answers
+     from this deck, the 2027 events page and a short links-and-mission pack.
+     ============================================================ -->
+<style>
+#ao-open{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:1001;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;border:1px solid rgba(252,250,247,.22);background:rgba(6,14,25,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FCFAF7;font:400 13px/1 "Geist Mono","Geist Mono Embedded",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,transform .2s}
+#ao-open:hover{border-color:#50E3FF;transform:translateY(-1px)}
+#ao-open i{width:8px;height:8px;border-radius:50%;background:#80FCA7;box-shadow:0 0 10px #80FCA7}
+#ao-open.ao-hide{display:none}
+#ao{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1002;width:min(400px,calc(100vw - 28px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(252,250,247,.16);background:rgba(8,17,30,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#FCFAF7;font:400 15px/1.5 "Geist","Geist Embedded",system-ui,sans-serif;overflow:hidden}
+#ao[hidden]{display:none}
+#ao .ao-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(252,250,247,.1)}
+#ao .ao-hd b{font-weight:400;font-size:16px}
+#ao .ao-hd span{display:block;font:400 11px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(252,250,247,.55);margin-top:3px}
+#ao .ao-x{width:32px;height:32px;border-radius:50%;border:0;background:rgba(252,250,247,.08);color:#FCFAF7;font-size:18px;cursor:pointer}
+#ao .ao-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#ao .ao-m{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;text-wrap:pretty}
+#ao .ao-m.u{align-self:flex-end;background:#7264F1;border-bottom-right-radius:4px}
+#ao .ao-m.a{align-self:flex-start;background:rgba(252,250,247,.07);border-bottom-left-radius:4px}
+#ao .ao-m.a.wait{color:rgba(252,250,247,.55)}
+#ao .ao-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+#ao .ao-chips button{border:1px solid rgba(80,227,255,.35);background:none;color:#FCFAF7;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+#ao .ao-chips button:hover{border-color:#50E3FF}
+#ao form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(252,250,247,.1)}
+#ao input{flex:1;min-width:0;padding:11px 13px;border-radius:10px;border:1px solid rgba(252,250,247,.16);background:rgba(252,250,247,.05);color:#FCFAF7;font:inherit;font-size:16px;outline:none}
+#ao input:focus{border-color:rgba(252,250,247,.45)}
+#ao form button{padding:0 15px;border-radius:10px;border:0;background:#80FCA7;color:#060E19;font:inherit;font-size:14px;cursor:pointer}
+#ao form button:disabled{opacity:.5;cursor:default}
+#ao .ao-fine{padding:0 16px 10px;font-size:11px;color:rgba(252,250,247,.45)}
+@media (max-width:640px){#ao-open{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:8px 12px 8px 10px;font-size:11px}}
+</style>
+<button id="ao-open" type="button" aria-haspopup="dialog" aria-controls="ao"><i></i>Ask Orion</button>
+<div id="ao" role="dialog" aria-label="Ask Orion" hidden data-prevent-swipe data-allow-scroll>
+  <div class="ao-hd"><div><b>Ask Orion</b><span>IMXP, our gatherings and Orion</span></div><button class="ao-x" type="button" aria-label="Close">&times;</button></div>
+  <div class="ao-log" aria-live="polite"></div>
+  <div class="ao-chips"><button type="button">What is IMXP building?</button><button type="button">What is happening in 2027?</button><button type="button">How does Orion work?</button><button type="button">What are the Eclipse Missions?</button></div>
+  <form><input type="text" maxlength="600" placeholder="Ask a question" aria-label="Your question" autocomplete="off"><button type="submit">Ask</button></form>
+  <p class="ao-fine">AI answers from this deck and may be imperfect. For anything important, email mitch@imxp.org.</p>
+</div>
+<script>
+(function(){
+  var MODE='imxp', EMAIL_KEY='imxp_deck_email';
+  var URL_FN='https://qmxhsendoepqeyeolzil.supabase.co/functions/v1/ask-imxp-deck';
+  var KEY='sb_publishable_qU4HH0buJWQW3_RJk3QlYg_5r84ZfdP';
+  var openBtn=document.getElementById('ao-open'), box=document.getElementById('ao');
+  var log=box.querySelector('.ao-log'), form=box.querySelector('form'), input=form.querySelector('input'), send=form.querySelector('button'), chips=box.querySelector('.ao-chips');
+  var history=[], busy=false, greeted=false;
+  ['keydown','keyup','keypress','wheel','touchstart','touchmove','touchend','pointerdown'].forEach(function(t){box.addEventListener(t,function(e){if(t==='keydown'&&e.key==='Escape')hide();e.stopPropagation();},{passive:true});});
+  function add(role,text,cls){var d=document.createElement('div');d.className='ao-m '+(role==='user'?'u':'a')+(cls?' '+cls:'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function show(){box.hidden=false;openBtn.classList.add('ao-hide');if(!greeted){greeted=true;add('assistant',"Hi, I'm Orion, IMXP's guide. Ask me about our gatherings, the Eclipse Missions or what we're building.");}setTimeout(function(){try{input.focus({preventScroll:true});}catch(_){}},50);}
+  function hide(){box.hidden=true;openBtn.classList.remove('ao-hide');}
+  var gateEl=document.getElementById('gate');
+  function gateSync(){var on=gateEl&&!gateEl.classList.contains('hide');openBtn.style.display=on?'none':'';if(on&&!box.hidden)hide();}
+  if(gateEl){gateSync();new MutationObserver(gateSync).observe(gateEl,{attributes:true,attributeFilter:['class']});}
+  openBtn.addEventListener('click',show);
+  box.querySelector('.ao-x').addEventListener('click',hide);
+  
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(b.textContent);});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
+  function email(){try{return localStorage.getItem(EMAIL_KEY)||null;}catch(_){return null;}}
+  function ask(q){
+    q=(q||'').trim(); if(!q||busy)return;
+    busy=true; send.disabled=true; input.value=''; chips.style.display='none';
+    add('user',q); var w=add('assistant','Thinking…','wait');
+    fetch(URL_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({mode:MODE,question:q,email:email(),history:history})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        var msg;
+        if(res.ok&&res.j.answer){msg=res.j.answer;history.push({role:'user',content:q},{role:'assistant',content:msg});history=history.slice(-8);}
+        else if(res.j.error==='not_approved')msg='Ask Orion opens once your deck access is approved. Email mitch@imxp.org with any questions in the meantime.';
+        else if(res.j.error==='rate_limited')msg="That's a lot of questions for one hour. Try again a little later, or email mitch@imxp.org.";
+        else if(res.j.error==='not_configured')msg="I'm still warming up and can't answer just yet. Email mitch@imxp.org and Mitch will get back to you.";
+        else msg='Something went wrong on my side. Try again in a moment, or email mitch@imxp.org.';
+        w.classList.remove('wait'); w.textContent=msg;
+      },function(){w.classList.remove('wait');w.textContent='I could not connect just now. Try again in a moment, or email mitch@imxp.org.';})
+      .then(function(){busy=false;send.disabled=false;log.scrollTop=log.scrollHeight;});
+  }
+})();
 </script>
 </body>
 </html>
