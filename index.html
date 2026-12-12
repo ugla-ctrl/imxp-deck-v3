@@ -457,6 +457,16 @@
   #gate .fine{color:rgba(255,255,255,.35);font-size:11px;margin-top:16px;line-height:1.5}
 
   @media (max-width:1024px) and (orientation:portrait){
+[data-id="iceland"] .cv .proof-vid{padding-bottom:40px!important}
+[data-id="iceland"] .cv .proof-vid .pv-shade{background:linear-gradient(180deg,rgba(15,29,43,.95) 0%,rgba(15,29,43,.9) 55%,rgba(15,29,43,.35) 100%)!important}
+[data-id="iceland"] .cv .proof-vid .pv-link{font-size:11px!important;right:12px!important;bottom:10px!important}
+
+[data-id="value"] .cv .val-row{flex-direction:column!important;gap:22px!important}
+[data-id="value"] .cv .val-photos{width:auto!important;flex-direction:row!important;gap:12px!important}
+[data-id="value"] .cv .val-photos figure{flex:1 1 0!important;aspect-ratio:1/1;overflow:hidden}
+[data-id="value"] .cv .val-photos img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
+[data-id="value"] .cv .val-photos figcaption{font-size:10px!important;padding:18px 8px 7px!important}
+
   .teamrow{grid-template-columns:repeat(3,1fr)!important;row-gap:22px!important}
     #frame{padding:1.4vh 3vw}
     #stage{aspect-ratio:auto;width:100%;height:calc(100dvh - 2.8vh - 44px)}
@@ -731,9 +741,12 @@
 <div class="cell"><p class="big" style="width:280px;box-sizing:border-box">$6M+</p><p class="small">Revenue in year one</p></div>
 <div class="cell"><p class="big">$500K+</p><p class="small">In partnerships from 16 partners</p></div>
 </div>
-<div class="front in4" style="margin-top:48px;display:flex;align-items:center;gap:64px;background:rgba(15,29,43,.88);border-left:6px solid #50e3ff;padding:36px 48px">
-<div style="flex:1"><p class="mono" style="color:#50e3ff;margin-bottom:12px">A month-long analog space mission</p><h3 style="font-size:48px;font-weight:400;margin:0 0 12px">The Portal</h3><p class="small" style="color:#fcfaf7;font-size:30px">About 50 artists, scientists and builders lived and built on the peninsula for a month before the gates opened. Much of the festival was their work, and its archive is bound for space.</p></div>
-<div style="width:440px;flex-shrink:0"><p class="big" style="margin:0 0 8px;white-space:nowrap">30 days</p><p class="small">Lived and built on site before the festival</p></div>
+<div class="front in4 proof-vid" style="margin-top:48px;display:flex;align-items:center;gap:64px;background:#0f1d2b;border-left:6px solid #50e3ff;padding:36px 48px;position:relative;overflow:hidden;flex:none">
+<video class="autoplay-slide" muted loop playsinline preload="none" poster="media/iceland/drone-site-poster.jpg" aria-label="Aerial footage of the Iceland Eclipse site" style="position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 40%;z-index:0"><source src="media/iceland/drone-site.mp4" type="video/mp4"></video>
+<div class="pv-shade" style="position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(15,29,43,.96) 0%,rgba(15,29,43,.92) 46%,rgba(15,29,43,.6) 70%,rgba(15,29,43,.5) 100%)"></div>
+<a class="mono pv-link" href="https://recap.icelandeclipse.com" target="_blank" rel="noopener" style="position:absolute;right:20px;bottom:14px;z-index:2;font-size:17px;color:#50e3ff;text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.9)">See the Iceland recap ↗</a>
+<div style="flex:1;position:relative;z-index:1"><p class="mono" style="color:#50e3ff;margin-bottom:12px">A month-long analog space mission</p><h3 style="font-size:48px;font-weight:400;margin:0 0 12px">The Portal</h3><p class="small" style="color:#fcfaf7;font-size:30px">About 50 artists, scientists and builders lived and built on the peninsula for a month before the gates opened. Much of the festival was their work, and its archive is bound for space.</p></div>
+<div style="width:440px;flex-shrink:0;position:relative;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.85)"><p class="big" style="margin:0 0 8px;white-space:nowrap">30 days</p><p class="small" style="color:#fcfaf7">Lived and built on site before the festival</p></div>
 </div>
 <p class="mono front in4" style="margin-top:28px">With the United Nations, NASA, OpenAI, MAPS and Playing for Change</p>
 <img class="logo-sm" src="media/v2/imxp-lockup.png" alt="IMXP">
@@ -821,6 +834,8 @@
 <p class="eyebrow front in1">The model</p>
 <h2 class="front in2" style="margin-bottom:24px;max-width:none;width:1632px;box-sizing:border-box">The infrastructure each gathering leaves behind</h2>
 <div class="spacer"></div>
+<div class="val-row" style="display:flex;gap:44px;align-items:stretch">
+<div class="val-main" style="flex:1;min-width:0;display:flex;flex-direction:column">
 <div class="front in3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
 <div class="rung"><p class="n">01</p><h3>Sustainable compute</h3><p class="small">Renewable-powered compute on site. It runs each gathering, then serves the place year-round.</p></div>
 <div class="rung"><p class="n">02</p><h3>Regenerative agriculture</h3><p class="small">Land restored and farmed to feed each gathering, and the community that stays.</p></div>
@@ -833,6 +848,12 @@
 <div style="border-top:2px solid #e2502a;padding-top:18px"><h3 style="font-size:30px;margin:0 0 8px">Digital nomads</h3><p class="small" style="color:#fcfaf7">A place to live, work and gather between eclipses.</p></div>
 <div style="border-top:2px solid #e2502a;padding-top:18px"><h3 style="font-size:30px;margin:0 0 8px">Host communities</h3><p class="small" style="color:#fcfaf7">Planned with local residents and development partners, and stays with them.</p></div>
 <div style="border-top:2px solid #e2502a;padding-top:18px"><h3 style="font-size:30px;margin:0 0 8px">Climate resilience</h3><p class="small" style="color:#fcfaf7">Shelter when disaster hits, run by experienced humanitarian partners.</p></div>
+</div>
+</div>
+</div>
+<div class="val-photos front in3" style="display:flex;flex-direction:column;gap:18px;flex:none;width:340px">
+<figure style="margin:0;flex:1;position:relative;min-height:0"><img src="media/v2/build-crew.jpg" alt="The Iceland Eclipse build crew in front of bell tents, with Snaefellsjokull behind" style="position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 45%"><figcaption class="mono" style="position:absolute;left:0;bottom:0;right:0;padding:26px 14px 10px;font-size:15px;color:#fcfaf7;background:linear-gradient(transparent,rgba(6,14,25,.85))">Site build crew · Iceland</figcaption></figure>
+<figure style="margin:0;flex:1;position:relative;min-height:0"><img src="media/v2/ceremony-aerial.jpg" alt="Aerial view of a ceremony crowd at Iceland Eclipse" style="position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover"><figcaption class="mono" style="position:absolute;left:0;bottom:0;right:0;padding:26px 14px 10px;font-size:15px;color:#fcfaf7;background:linear-gradient(transparent,rgba(6,14,25,.85))">The site on show day</figcaption></figure>
 </div>
 </div>
 <div class="spacer"></div>
@@ -1196,6 +1217,9 @@ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>se
       .then(function(){busy=false;send.disabled=false;if(window.OrionGuide)OrionGuide.talk(false);log.scrollTop=log.scrollHeight;});
   }
 })();
+</script>
+<script>
+(function(){var vs=document.querySelectorAll('video.autoplay-slide');vs.forEach(function(v){var sl=v.closest('.slide');function sync(){if(sl.classList.contains('active')){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}new MutationObserver(sync).observe(sl,{attributes:true,attributeFilter:['class']});sync();});})();
 </script>
 <!-- ORION GUIDE: animated character bottom-left, ported from orion.imxp.org. Tap opens Ask Orion. -->
 <style>
