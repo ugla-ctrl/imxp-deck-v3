@@ -1229,9 +1229,10 @@ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>se
 @media (max-width:1024px) and (orientation:portrait),(max-width:640px){
 #og{left:max(8px,env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 #og .og-bot{width:50px}
-#ao-open{display:none!important}
+#ao-open{left:calc(max(8px,env(safe-area-inset-left,0px)) + 54px)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:6px 10px 6px 8px!important;font-size:10px!important;gap:6px!important}
+#ao-open i{width:6px;height:6px}
+#dots{left:auto!important;right:max(14px,env(safe-area-inset-right,0px));transform:none!important;gap:6px!important}
 #og .og-bot{position:relative}
-#og .og-bot::after{content:'';position:absolute;top:20%;left:68%;width:8px;height:8px;border-radius:50%;background:#80FCA7;box-shadow:0 0 10px #80FCA7}
 }
 @media (prefers-reduced-motion: reduce){#og *{animation:none!important;transition:none!important}}
 </style>
