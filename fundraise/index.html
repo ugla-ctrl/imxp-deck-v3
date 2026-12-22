@@ -691,6 +691,19 @@
 #gate button{background:#fcfaf7;color:#060e19}
 
 /* fundraiser-only slides */
+.cv .cvr-box{margin:0;border:3px solid #fcfaf7;border-radius:20px;padding:24px 64px;font-family:'Space Mono',monospace;font-size:44px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#fcfaf7}
+.cv .cvr-stats p{margin:0;font-size:30px;line-height:1.3;font-weight:600;color:#fcfaf7}
+.cv .cvr-foot{position:absolute;left:0;right:0;bottom:72px;margin:0;text-align:center;font-size:26px;font-weight:600;color:#fcfaf7}
+@media (max-width:1024px) and (orientation:portrait){
+  [data-id="cover"] .cv{justify-content:center!important}
+  [data-id="cover"] .cv .cvr-logo{width:520px!important}
+  [data-id="cover"] .cv .cvr-box{font-size:30px;padding:20px 28px}
+  [data-id="cover"] .cv div.cvr-stats[style]{grid-template-columns:1fr!important;gap:22px!important;margin-top:48px!important}
+  [data-id="cover"] .cv .cvr-stats p{font-size:30px}
+  [data-id="cover"] .cv .cvr-stats br{display:none}
+  [data-id="cover"] .cv .cvr{padding-top:120px}
+  [data-id="cover"] .cv .cvr-foot{position:static;margin-top:56px}
+}
 .cv .fin p{margin:0;padding:16px 0;border-bottom:1px solid #2a3445}
 .cv .fin .fh{font-size:22px;color:#50e3ff;padding:18px 0}
 .cv .fin .fy{text-align:right}
@@ -710,7 +723,6 @@
   .cv .uopr,.cv .msr{flex-direction:row!important}
   .cv .uopr .pc{width:96px;font-size:38px}
   .cv .msr .mono{width:130px}
-  [data-id="cover"] .cv h1[style]{font-size:58px!important}
   [data-id="y2027"] .cv .eyebrow{padding-right:190px}
 }
 </style>
@@ -720,21 +732,19 @@
 <div id="deck">
 
   <!-- 1 · cover -->
-  <section class="slide active" data-id="cover"><div class="cv">
-<img class="bleed fade" src="../media/v2/cover.jpg" alt="Engraved-style Earth at night with an eclipsed Sun overhead and the Moon's shadow approaching a cluster of warm lights">
-<div class="shade-up"></div>
-<p class="plus" style="left:1768px;top:96px">+</p>
-<img class="logo front in1" src="../media/v2/imxp-lockup.png" alt="IMXP Immersive Experiences">
-<div class="spacer"></div>
-<div class="front">
-<p class="eyebrow in1" style="margin-top:56px">Fundraise deck · Seed round</p>
-<h1 class="in2" style="margin-bottom:56px;font-size:104px">One gathering in 2026.<br>A planetary mission by&nbsp;2030.</h1>
-<div class="pillars in3">
-<div class="pillar"><p class="k">2026</p><p class="v">1 gathering</p><p class="d">Iceland Eclipse: 4,200 people and $6M+ in year&nbsp;one</p></div>
-<div class="pillar"><p class="k">2027</p><p class="v">4 gatherings</p><p class="d">With Orion, our AI production copilot, live at every&nbsp;one</p></div>
-<div class="pillar far"><p class="k">2028 to 2030</p><p class="v">Scale &amp; build</p><p class="d">Orion opens to other producers and the build-ahead missions&nbsp;begin</p></div>
+  <section class="slide active" data-id="cover"><div class="cv" style="align-items:center;justify-content:center;text-align:center">
+<img class="bleed fade" src="../media/v2/cover.jpg" alt="Engraved-style Earth at night with an eclipsed Sun overhead">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:radial-gradient(ellipse at 50% 45%,rgba(6,14,25,.82) 0%,rgba(6,14,25,.6) 60%,rgba(6,14,25,.4) 100%)"></div>
+<div class="front cvr" style="display:flex;flex-direction:column;align-items:center">
+<img class="in1 cvr-logo" src="../imxp-logo.png" alt="IMXP" style="width:720px;height:auto;display:block;margin-bottom:64px">
+<p class="in2 cvr-box">Immersive Experiences<br>at Global Scale</p>
+<div class="in3 cvr-stats" style="display:grid;grid-template-columns:repeat(3,340px);gap:72px;margin-top:72px">
+<p>Destination event community of&nbsp;50K+</p>
+<p>$6M+ revenue<br>in year one</p>
+<p>Contributors from 75+&nbsp;countries</p>
 </div>
 </div>
+<p class="in4 cvr-foot">Fundraise Deck</p>
   </div></section>
 
   <!-- 2 · why -->
