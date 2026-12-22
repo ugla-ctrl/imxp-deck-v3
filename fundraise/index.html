@@ -691,6 +691,12 @@
 #gate button{background:#fcfaf7;color:#060e19}
 
 /* fundraiser-only slides */
+.cv .mkt .big{font-size:64px;white-space:nowrap;margin-bottom:10px}
+.cv .mkt .small{color:#fcfaf7}
+.cv .tam{display:flex;gap:0;margin-top:40px;border:1px solid #2a3445;border-radius:12px;background:rgba(6,14,25,.55);width:max-content}
+.cv .tam p{margin:0;padding:16px 36px;font-family:'Space Mono',monospace;font-size:26px;color:#fcfaf7;border-left:1px solid #2a3445}
+.cv .tam p:first-child{border-left:0}
+.cv .tam span{color:#50e3ff;font-size:18px;letter-spacing:.14em;text-transform:uppercase;margin-right:14px}
 .cv .src{margin:18px 0 0;font-size:18px;line-height:1.4;color:#8a909a;max-width:1500px}
 .cv .cvr-box{margin:0;border:3px solid #fcfaf7;border-radius:20px;padding:24px 64px;font-family:'Space Mono',monospace;font-size:44px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#fcfaf7}
 .cv .cvr-stats p{margin:0;font-size:30px;line-height:1.3;font-weight:600;color:#fcfaf7}
@@ -724,6 +730,12 @@
   .cv .uopr,.cv .msr{flex-direction:row!important}
   .cv .uopr .pc{width:96px;font-size:38px}
   .cv .msr .mono{width:130px}
+  [data-id="market"] .cv h2 br{display:none}
+  .cv .tam{width:auto}
+  .cv .tam p{padding:14px 18px;font-size:26px}
+  .cv .tam span{display:block;font-size:16px;margin:0 0 6px}
+  [data-id="market"] .cv div.mkt[style]{grid-template-columns:1fr 1fr!important}
+  .cv .mkt .big{font-size:44px}
   [data-id="answer"] .cv div[style*="repeat(2,1fr)"]{grid-template-columns:1fr!important}
   [data-id="answer"] .cv div[style*="repeat(3,1fr)"]{grid-template-columns:repeat(3,1fr)!important}
   [data-id="y2027"] .cv .eyebrow{padding-right:190px}
@@ -753,20 +765,20 @@
   <!-- 2 · market -->
   <section class="slide" data-id="market"><div class="cv">
 <img class="bleed fade" src="../media/v2/luxor.jpg" alt="Earth and the eclipsed Sun above North Africa">
-<div class="shade-up"></div>
-<div class="front">
-<p class="eyebrow in1">The market opportunity</p>
-<h2 class="in2" style="width:1400px;box-sizing:border-box">The Experiential Age is a trillion-dollar&nbsp;market</h2>
-<p class="body in2" style="max-width:1500px">Spending is shifting from things to shared experiences. Three markets are converging around that shift: live experiences, the space economy and the platforms that bring people&nbsp;together.</p>
-</div>
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.88) 0%,rgba(6,14,25,.7) 55%,rgba(6,14,25,.35) 100%),linear-gradient(180deg,rgba(6,14,25,0) 40%,rgba(6,14,25,.85) 100%)"></div>
+<p class="eyebrow front in1">The market opportunity</p>
+<h2 class="front in2" style="width:1400px;box-sizing:border-box">The Experiential Age is a <br>trillion-dollar&nbsp;market</h2>
+<p class="body front in2" style="max-width:1180px">Spending is shifting from things to shared experiences. Three markets are converging around that shift: live experiences, the space economy and the platforms that bring people&nbsp;together.</p>
 <div class="spacer"></div>
-<div class="front in3" style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px">
-<div class="cell"><p class="big" style="font-size:60px;white-space:nowrap">$1.1T+</p><p class="small">Experience economy</p></div>
-<div class="cell"><p class="big" style="font-size:60px;white-space:nowrap">78%</p><p class="small">Of Millennials would rather spend on experiences than&nbsp;things</p></div>
-<div class="cell"><p class="big" style="font-size:60px;white-space:nowrap">$35B → $67B</p><p class="small">Live music revenue, 2024 to&nbsp;2035</p></div>
-<div class="cell" style="border-top-color:#e2502a"><p class="big" style="font-size:60px;white-space:nowrap;color:#f2a65a">$1T+</p><p class="small">Space economy by&nbsp;2040</p></div>
+<div class="front in3 mkt" style="display:grid;grid-template-columns:1fr 1fr 1.35fr 0.9fr;gap:48px">
+<div class="cell"><p class="big">$1.1T+</p><p class="small">Experience economy</p></div>
+<div class="cell"><p class="big">78%</p><p class="small">Of Millennials choose experiences over&nbsp;things</p></div>
+<div class="cell"><p class="big">$35B → $67B</p><p class="small">Live music revenue, 2024 to&nbsp;2035</p></div>
+<div class="cell" style="border-top-color:#e2502a"><p class="big" style="color:#f2a65a">$1T+</p><p class="small">Space economy by&nbsp;2040</p></div>
 </div>
-<p class="mono front in4" style="margin-top:44px;color:#fcfaf7">TAM $2T · SAM $10B · Target SOM $500M</p>
+<div class="front in4 tam">
+<p><span>TAM</span>$2T</p><p><span>SAM</span>$10B</p><p><span>Target SOM</span>$500M</p>
+</div>
 <p class="src front in4">Sources: McKinsey &amp; Skift (2024); Eventbrite and Harris Poll; Goldman Sachs, Music in the Air (2025); Morgan Stanley Space Team. TAM, SAM and SOM are IMXP&nbsp;estimates.</p>
 <img class="logo-sm" src="../media/v2/imxp-lockup.png" alt="IMXP">
   </div></section>
@@ -830,7 +842,7 @@
 <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.96) 0%,rgba(6,14,25,.9) 55%,rgba(6,14,25,.82) 100%)"></div>
 <p class="eyebrow front in1">Why the sky</p>
 <h2 class="front in2" style="font-size:58px;white-space:nowrap;max-width:none;margin-bottom:28px">The sky is a renewable attention resource</h2>
-<p class="body front in3" style="font-size:28px;max-width:1477px">A total eclipse happens about every 18 months, on a path known centuries in advance. Nobody owns it, and the world shows up anyway. Festivals rent attention. We schedule&nbsp;it.</p>
+<p class="body front in3" style="font-size:28px;max-width:1477px">A total eclipse happens about every 18 months, on a path known centuries ahead. Festivals rent attention. We schedule&nbsp;it.</p>
 <div class="front" style="display:flex;gap:72px;align-items:center;flex:1">
 <div style="width:820px">
 <div class="in3" style="display:grid;grid-template-columns:1fr 1fr;gap:36px 48px;margin-top:0">
