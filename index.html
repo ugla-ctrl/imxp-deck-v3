@@ -1108,7 +1108,6 @@ new MutationObserver(()=>{if(!v.closest('.slide').classList.contains('active'))v
     try{localStorage.setItem(KEY,'1'); if(viewerEmail)localStorage.setItem(EMAIL_KEY,viewerEmail);}catch(_){}
     gate.classList.add('hide');
     trackViews(viewerEmail);
-    startBgm();
   }
 
   /* Background music: starts the moment the gate clears. A fresh "View deck" click is a

@@ -1103,38 +1103,6 @@
   sync();
 })();
 </script>
-<button id="snd" type="button" aria-label="Turn music off" aria-pressed="true"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<style>
-#snd{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:1001;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(252,250,247,.22);background:rgba(6,14,25,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FCFAF7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,transform .2s}
-#snd:hover{border-color:#50E3FF;transform:translateY(-1px)}
-#snd svg{width:18px;height:18px}
-#snd .off{display:none}
-#snd.muted .on{display:none}
-#snd.muted .off{display:block}
-@media (max-width:1024px) and (orientation:portrait),(max-width:640px){
-#snd{right:auto;left:calc(max(8px,env(safe-area-inset-left,0px)) + 166px);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:30px;height:30px}
-#snd svg{width:15px;height:15px}
-}
-</style>
-<script>
-(function(){
-  var b=document.getElementById('snd'),a=document.getElementById('bgm');if(!b||!a)return;
-  function sync(){var off=a.paused||a.muted;b.classList.toggle('muted',off);b.setAttribute('aria-pressed',off?'false':'true');b.setAttribute('aria-label',off?'Turn music on':'Turn music off');}
-  ['play','playing','pause','volumechange'].forEach(function(e){a.addEventListener(e,sync);});
-  /* read the state at pointerdown: the page's tap-to-resume fallback may start the music
-     on this same tap, before the click fires */
-  var wasOff=null;
-  b.addEventListener('pointerdown',function(){wasOff=a.paused||a.muted;});
-  b.addEventListener('click',function(e){
-    e.stopPropagation();
-    var off=wasOff===null?(a.paused||a.muted):wasOff;wasOff=null;
-    if(off){a.muted=false;try{if(a.currentTime<1)a.currentTime=20;}catch(_){}var p=a.play();if(p&&p.catch)p.catch(function(){});}
-    else{a.muted=true;}
-    sync();
-  });
-  sync();
-})();
-</script>
 
 
 <!-- email gate (Option B, verbatim) -->
@@ -1271,7 +1239,6 @@ new MutationObserver(()=>{if(!v.closest('.slide').classList.contains('active'))v
     try{localStorage.setItem(KEY,'1'); if(viewerEmail)localStorage.setItem(EMAIL_KEY,viewerEmail);}catch(_){}
     gate.classList.add('hide');
     trackViews(viewerEmail);
-    startBgm();
   }
 
   /* Background music: starts the moment the gate clears. A fresh "View deck" click is a
