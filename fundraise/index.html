@@ -691,6 +691,8 @@
 #gate button{background:#fcfaf7;color:#060e19}
 
 /* fundraiser-only slides */
+.cv .cards.c5{grid-template-columns:repeat(5,1fr);gap:24px}
+.cv .cards.c5 .card img{width:100%;height:180px}
 .cv .mkt .big{font-size:64px;white-space:nowrap;margin-bottom:10px}
 .cv .mkt .small{color:#fcfaf7}
 .cv .tam{display:flex;gap:0;margin-top:40px;border:1px solid #2a3445;border-radius:12px;background:rgba(6,14,25,.55);width:max-content}
@@ -735,6 +737,8 @@
   .cv .tam p{padding:14px 18px;font-size:26px}
   .cv .tam span{display:block;font-size:16px;margin:0 0 6px}
   [data-id="whyevents"] .cv h2{white-space:normal!important}
+  [data-id="y2027"] .cv .cards.c5 .card img{display:none}
+  [data-id="y2027"] .cv .cards.c5 .card:last-child{grid-column:1/-1}
   [data-id="market"] .cv div.mkt[style]{grid-template-columns:1fr!important;gap:24px!important}
   .cv .mkt .big{font-size:44px}
   [data-id="answer"] .cv div[style*="repeat(2,1fr)"]{grid-template-columns:1fr!important}
@@ -757,9 +761,9 @@
 <div class="front">
 <h1 class="in2" style="margin-bottom:72px">Building the future<br>of real&#8209;world experience</h1>
 <div class="pillars in3">
-<div class="pillar"><p class="k">Community</p><p class="v">50K+</p><p class="d">Engaged community from 75+ countries</p></div>
-<div class="pillar"><p class="k">Technology</p><p class="v">Orion</p><p class="d">Our AI production copilot, live since Iceland Eclipse</p></div>
-<div class="pillar far"><p class="k">Growth</p><p class="v">4 events in 2027</p><p class="d">All run on Orion, which opens to outside producers in&nbsp;Q4</p></div>
+<div class="pillar"><p class="k">Community</p><p class="v">Iceland Eclipse</p><p class="d">4,200 people from 75+ countries and $6M+ in revenue, in year&nbsp;one</p></div>
+<div class="pillar"><p class="k">Technology</p><p class="v">Orion</p><p class="d">Our AI production copilot, live since&nbsp;2026</p></div>
+<div class="pillar far"><p class="k">Growth</p><p class="v">5 events in 2027</p><p class="d">Across three continents, all run on&nbsp;Orion</p></div>
 </div>
 </div>
 <p class="in4 cvr-foot" style="text-align:left;left:128px;bottom:56px;font-size:22px;color:#adaeb0">Fundraise Deck</p>
@@ -883,8 +887,8 @@
 <div class="spacer"></div>
 <div class="arc front in4">
 <div class="mile"><p class="mono">2026 · Iceland Eclipse</p><p class="small">Ran behind the scenes for 4,200 people, with 120+ decisions on record</p></div>
-<div class="mile"><p class="mono">2027 · Four gatherings</p><p class="small">About $30M in revenue and payouts run through Orion</p></div>
-<div class="mile"><p class="mono">Q4 2027 · Outside producers</p><p class="small">Opens to other organizers as its first customers</p></div>
+<div class="mile"><p class="mono">2027 · Five gatherings</p><p class="small">About $30M in revenue and payouts run through Orion</p></div>
+<div class="mile"><p class="mono">Next · Outside producers</p><p class="small">Can open to other organizers as its first customers</p></div>
 <div class="mile p3"><p class="mono">2028 · The long tail</p><p class="small">Self-serve for smaller gatherings everywhere</p></div>
 </div>
 <img class="logo-sm" src="../media/v2/imxp-lockup.png" alt="IMXP">
@@ -894,16 +898,16 @@
   <section class="slide" data-id="y2027"><div class="cv" style="padding:128px 128px 150px">
 <img class="bleed fade" src="../media/photos/crowd-aerial.jpg" alt="Aerial view of the crowd at Iceland Eclipse">
 <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.92) 0%,rgba(6,14,25,.8) 40%,rgba(6,14,25,.94) 100%)"></div>
-<p class="eyebrow front in1">2027 · Four gatherings, one platform</p>
+<p class="eyebrow front in1">2027 · Five gatherings, one platform</p>
 <h2 class="front in2" style="margin-bottom:16px;width:1600px;box-sizing:border-box">Each 2027 gathering takes Orion a step&nbsp;further</h2>
-<p class="body front in2" style="font-size:28px;max-width:1560px;margin-bottom:36px">Four gatherings on three continents, all run on Orion: about $30M in revenue and payouts flowing through it by year's&nbsp;end.</p>
-<div class="cards front in3">
+<p class="body front in2" style="font-size:28px;max-width:1560px;margin-bottom:36px">Five gatherings on three continents, all run on Orion: about $30M in revenue and payouts flowing through it by year's&nbsp;end.</p>
+<div class="cards front in3 c5">
 <div class="card"><img src="../media/events/coherence.jpg" alt="Coherence in Austin"><div class="txt"><p class="mono">Mar 20–22 · Austin</p><h3>Coherence</h3><p class="small"><b style="color:#50e3ff;font-weight:500">Orion beta.</b> First full plan drafted and run on&nbsp;Orion.</p></div></div>
 <div class="card"><img src="../media/events/atomika.jpg" alt="ATOMIKA near Roswell"><div class="txt"><p class="mono">May 7–9 · Roswell</p><h3>ATOMIKA</h3><p class="small"><b style="color:#50e3ff;font-weight:500">Orion v1.0.</b> Payouts and approvals live&nbsp;end to&nbsp;end.</p></div></div>
 <div class="card"><img src="../media/events/midnight.jpg" alt="Midnight Sun in Reykjavik"><div class="txt"><p class="mono">July · Reykjavík</p><h3>Midnight Sun</h3><p class="small"><b style="color:#50e3ff;font-weight:500">Memory test.</b> Planned from the Iceland Eclipse&nbsp;record.</p></div></div>
 <div class="card feature"><img src="../media/events/egypt.jpg" alt="Egypt Eclipse on the Nile"><div class="txt"><p class="mono">Jul 30–Aug 9 · Nile</p><h3>Egypt Eclipse</h3><p class="small"><b style="color:#f2a65a;font-weight:500">Full lifecycle.</b> From vetting to wind-down, all on&nbsp;Orion.</p></div></div>
+<div class="card"><img src="../media/events/spacecamp.jpg" alt="An astronaut at Space House during SXSW"><div class="txt"><p class="mono">October · Austin</p><h3>Space Camp</h3><p class="small"><b style="color:#50e3ff;font-weight:500">Sponsor test.</b> Tracks and partners run on&nbsp;Orion.</p></div></div>
 </div>
-<p class="mono front in4" style="margin-top:32px;color:#fcfaf7">Q4 2027 · Orion opens to outside producers as its first&nbsp;customers</p>
 <img class="logo-sm" src="../media/v2/imxp-lockup.png" alt="IMXP">
   </div></section>
 
@@ -931,7 +935,7 @@
 <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,14,25,.9) 0%,rgba(6,14,25,.8) 40%,rgba(6,14,25,.92) 100%)"></div>
 <p class="eyebrow front in1">2028 to 2030 · Scale</p>
 <h2 class="front in2" style="margin-bottom:16px">We build ahead of each eclipse</h2>
-<p class="body front in2" style="font-size:28px;max-width:1500px;margin-bottom:36px">Orion opens to outside producers from Q4 2027. Each eclipse event starts building years ahead, and IMXP keeps a stake in what it leaves behind: compute, farms and&nbsp;housing.</p>
+<p class="body front in2" style="font-size:28px;max-width:1500px;margin-bottom:36px">Each eclipse event starts building years ahead, and IMXP keeps a stake in what it leaves behind: compute, farms and&nbsp;housing.</p>
 <div class="cards front in3">
 <div class="card"><img src="../media/v2/iceland-mission.jpg" alt="Engraved-style total eclipse over the Snaefellsjokull glacier, with warm camp lights in the foreground"><div class="txt"><p class="mono">12 Aug 2026<br>Iceland</p><h3>Iceland Eclipse</h3><p class="small">4,200 people from 75+ countries at the edge of the world, storm and all.</p></div></div>
 <div class="card"><img src="../media/v2/egypt.jpg" alt="Temple columns at Luxor under a total eclipse, with a felucca on the Nile"><div class="txt"><p class="mono">2 Aug 2027<br>Luxor, EGYPT</p><h3>Egypt Eclipse</h3><p class="small">Licensed partners, approved sites and a dedicated security plan for Luxor.</p></div></div>
@@ -956,7 +960,7 @@
 </div>
 <div class="front in4" style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px">
 <div class="cell"><p class="big" style="font-size:64px;white-space:nowrap">$6M+</p><p class="small">2026 revenue from one gathering</p></div>
-<div class="cell"><p class="big" style="font-size:64px;white-space:nowrap">4</p><p class="small">Gatherings on the 2027 slate</p></div>
+<div class="cell"><p class="big" style="font-size:64px;white-space:nowrap">5</p><p class="small">Gatherings on the 2027 slate</p></div>
 <div class="cell" style="border-top-color:#e2502a"><p class="big" style="font-size:64px;white-space:nowrap;color:#f2a65a">Q2 2029</p><p class="small">Orion turns EBITDA&nbsp;positive</p></div>
 </div>
 <p class="small front in4" style="margin-top:28px;font-size:20px">Forward-looking estimates based on current plans, not guarantees. Full pro forma on&nbsp;request.</p>
@@ -997,7 +1001,7 @@
 <img class="bleed fade" src="../media/v2/iceland-crowd.jpg" alt="The crowd at Iceland Eclipse">
 <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(6,14,25,.97) 0%,rgba(6,14,25,.92) 60%,rgba(6,14,25,.86) 100%)"></div>
 <p class="eyebrow front in1">The raise</p>
-<h2 class="front in2" style="width:1560px;box-sizing:border-box">$2M to go from one gathering to&nbsp;four</h2>
+<h2 class="front in2" style="width:1560px;box-sizing:border-box">$2M to go from one gathering to&nbsp;five</h2>
 <div class="grid4 front in3">
 <div class="cell"><p class="big" style="font-size:64px;margin-bottom:8px">$2M</p><p class="small">Seed round</p></div>
 <div class="cell"><p class="big" style="font-size:64px;margin-bottom:8px">SAFE</p><p class="small">Instrument</p></div>
@@ -1016,7 +1020,7 @@
 <div class="msr"><p class="mono">Mar 2027</p><p class="small">Orion beta at Coherence</p></div>
 <div class="msr"><p class="mono">May 2027</p><p class="small">Orion v1.0 at ATOMIKA</p></div>
 <div class="msr"><p class="mono">Aug 2027</p><p class="small">Full lifecycle at Egypt Eclipse</p></div>
-<div class="msr"><p class="mono">Q4 2027</p><p class="small">First outside producers on Orion</p></div>
+<div class="msr"><p class="mono">Oct 2027</p><p class="small">Sponsors and tracks on Orion at Space Camp</p></div>
 </div>
 </div>
 <img class="logo-sm" src="../media/v2/imxp-lockup.png" alt="IMXP">
