@@ -917,6 +917,51 @@
 [data-id="iceland"] .cv .pressimgs .cnn img{object-position:50% 40%}
 @media (max-width:1024px) and (orientation:portrait){[data-id="iceland"] .cv .pressimgs figure{height:176px}}
 [data-id="iceland"] .cv .pressimgs .nyt img{object-position:50% 0}
+[data-id="iceland"] .cv .tr{display:grid;grid-template-columns:minmax(0,1fr) 1020px;gap:56px;align-items:stretch}
+[data-id="iceland"] .cv .trl{display:flex;flex-direction:column;justify-content:space-between}
+[data-id="iceland"] .cv .tr .pillars{display:flex;flex-direction:column;gap:18px;margin:0}
+[data-id="iceland"] .cv .tr .pillar{padding-top:14px}
+[data-id="iceland"] .cv .tr .pillar .v{font-size:46px;line-height:1.1;margin-bottom:4px}
+[data-id="iceland"] .cv .tr .pillar .d{font-size:25px;line-height:1.3;max-width:none}
+[data-id="iceland"] .cv .mny{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;background:rgba(15,29,43,.88);border-left:6px solid #50e3ff;padding:16px 20px 16px 26px}
+[data-id="iceland"] .cv .mny .big{font-size:46px;line-height:1.1;margin:0;white-space:nowrap}
+[data-id="iceland"] .cv .mny .small{font-size:24px;line-height:1.3;color:#fcfaf7;margin:0}
+[data-id="iceland"] .cv .trp{display:grid;grid-template-columns:384fr 380fr 224fr;gap:16px;height:558px}
+[data-id="iceland"] .cv .trp figure{width:auto!important;height:100%;min-width:0;overflow:hidden;background:#000}
+[data-id="iceland"] .cv .trp figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+[data-id="iceland"] .cv .trp .f3 img{object-position:27% 50%}
+[data-id="iceland"] .cv .trp .f2 figcaption{right:auto;bottom:auto;left:14px;top:12px;font-size:24px;font-weight:500}
+@media (max-width:1024px) and (orientation:portrait){
+  [data-id="iceland"] .cv .tr{display:block}
+  [data-id="iceland"] .cv .mny{background:none;border-left:0;border-top:2px solid var(--line);padding:20px 0 0;margin-top:26px}
+  [data-id="iceland"] .cv .mny .small{font-size:26px}
+  [data-id="iceland"] .cv .trp{height:450px;gap:12px;margin-top:28px}
+}
+@media not all and (max-width:1024px) and (orientation:portrait){[data-id="iceland"] .cv .mono[style]{margin-bottom:36px!important}}
+[data-id="iceland"] .cv .trp{height:572px}
+[data-id="iceland"] .cv .tr .pillars{gap:14px}
+[data-id="iceland"] .cv .tr .pillar{padding-top:12px}
+[data-id="iceland"] .cv .tr .pillar .v{font-size:44px;margin-bottom:2px}
+[data-id="iceland"] .cv .tr .pillar .d{font-size:24px}
+[data-id="iceland"] .cv .mny{padding:12px 20px 14px 26px}
+@media (max-width:1024px) and (orientation:portrait){
+  [data-id="iceland"] .cv .tr .pillars{gap:18px}
+  [data-id="iceland"] .cv .tr .pillar{padding-top:14px}
+  [data-id="iceland"] .cv .tr .pillar .v{font-size:46px}
+  [data-id="iceland"] .cv .tr .pillar .d{font-size:26px}
+  [data-id="iceland"] .cv .mny{padding:20px 0 0}
+  [data-id="iceland"] .cv .trp{height:490px;grid-template-columns:384fr 380fr 200fr}
+  [data-id="iceland"] .cv .trp figure img:not(.bleed):not(.logo-sm):not(.logo){width:100%!important;height:100%!important;max-width:none}
+  [data-id="iceland"] .cv .trp .f3 figcaption{left:12px;right:6px;text-align:right}
+}
+[data-id="iceland"] .cv .nw{white-space:nowrap}
+@media (max-width:1024px) and (orientation:portrait){
+  [data-id="iceland"] .cv .trp{height:auto;grid-template-columns:384fr 380fr 180fr}
+  [data-id="iceland"] .cv .trp figure{height:auto}
+  [data-id="iceland"] .cv .trp .f1{aspect-ratio:757/1138}
+  [data-id="iceland"] .cv .trp .f2 img,[data-id="iceland"] .cv .trp .f3 img{position:absolute;inset:0}
+  [data-id="iceland"] .cv .trp .f3 figcaption{left:0;right:8px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -954,13 +999,13 @@
 <p class="eyebrow front in1">Traction</p>
 <h2 class="front in2">We created <em>the</em> destination event of 2026</h2>
 <p class="mono front in2" style="margin-bottom:64px">Iceland Eclipse · Snæfellsnes Peninsula <span class="sep">· </span><span class="nw">11 to 15 August 2026</span></p>
-<div class="pillars front in3">
+<div class="tr"><div class="trl"><div class="pillars front in3">
 <div class="pillar"><p class="v">50M reach</p><p class="d">Estimated impressions, with press in The New York Times, CNN, Billboard, SPIN and&nbsp;more</p></div>
 <div class="pillar"><p class="v">4,200 people</p><p class="d">To the edge of the earth, from 75&nbsp;countries</p></div>
 <div class="pillar far"><p class="v">17,500+ messages</p><p class="d">Captured from Iceland, with 88 team decisions now on record in&nbsp;Orion</p></div>
 </div>
-<div class="front in4 press"><div class="money"><div><p class="big">Nearly $6M</p><p class="small">Revenue in year&nbsp;one</p></div><div><p class="big">$500K+</p><p class="small">In partnership revenue, from 16&nbsp;partners</p></div></div>
-<div class="pressimgs"><figure class="cnn nyt"><img src="../media/v3/nyt-photo.webp" alt="Ari Eisenstat and Mitch Morales in The New York Times"><figcaption>In The New York Times</figcaption></figure><figure class="cnn"><img src="../media/v3/cnn-wide.webp" alt="Mitch Morales live on CNN from Iceland on eclipse day"><figcaption>On CNN</figcaption></figure><figure><img src="../media/v3/dorothy.webp" alt="The total eclipse over Iceland seen from the stratosphere"><figcaption>Photo: The Dorothy Project</figcaption></figure></div></div>
+<div class="front in4 mny"><div><p class="big">Nearly $6M</p><p class="small">Revenue in year&nbsp;one</p></div><div><p class="big">$500K+</p><p class="small">In partnership revenue, from 16&nbsp;partners</p></div></div></div>
+<div class="trp front in4"><figure class="f1"><img src="../media/v3/nyt-article.webp" alt="The New York Times feature on Ari Eisenstat and Mitch Morales, with the quote: We would love to be a part of bringing the best of humanity to the stars"></figure><figure class="f2"><img src="../media/v3/cnn-screen.webp" alt="Mitch Morales live from Iceland on CNN, with two anchors in the studio and the headline Total eclipse passes over Iceland"><figcaption>On CNN</figcaption></figure><figure class="f3"><img src="../media/v3/dorothy.webp" alt="The total eclipse over Iceland seen from the stratosphere"><figcaption>Photo: The Dorothy&nbsp;Project</figcaption></figure></div></div>
 <p class="src front in4"><a class="recap" href="https://recap.icelandeclipse.com" target="_blank" rel="noopener">See the Iceland recap ↗</a><span>Revenue is pro forma and unaudited, including recoveries still coming&nbsp;in.</span></p>
 <img class="logo-sm" src="../media/v2/imxp-lockup.png" alt="IMXP">
   <p class="fd">Fundraise Deck</p>
